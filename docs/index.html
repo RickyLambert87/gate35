@@ -2027,6 +2027,19 @@
       }
     }
 
+    /* Quiet clean screenshot mode (?clean=1) */
+    body.clean-mode .proto-bar {
+      display: none;
+    }
+
+    body.clean-mode .projection-rail {
+      bottom: 0;
+    }
+
+    body.clean-mode .main-stage {
+      padding-bottom: 36px;
+    }
+
     /* Quiet OS Reduced-Motion Compliance (No UI toggle needed) */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -3436,6 +3449,15 @@
       loadWatchVideo(VIDEOS[0]);
       renderStudio();
       renderPlaylists();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("clean") === "1") {
+        body.classList.add("clean-mode");
+      }
+      const initialScreen = params.get("screen");
+      if (initialScreen && ["home", "watch", "studio", "channel"].includes(initialScreen)) {
+        setScreen(initialScreen);
+      }
     })();
   </script>
 </body>

@@ -4,6 +4,8 @@
 >
 > Explore the Home screening feed, Watch page, Gate 35 Studio, Channel archive, and responsive mobile layout straight in your browser — no login or API keys required.
 
+![Gate 35 — 35mm Screening Room Home Feed](docs/screenshots/gate35-home-desktop.png)
+
 **Gate 35** is a full-stack independent video-streaming platform and creator editing bay (**Gate 35 Studio**), styled as a warm 35mm cinema screening room.
 
 - **Direct Portfolio / Live Preview URL:** https://rickylambert87.github.io/gate35/ *(hosted on GitHub Pages from `docs/index.html`)*
@@ -17,10 +19,24 @@ Built with **Next.js 15**, **React 19**, **tRPC**, **PostgreSQL (Neon + Drizzle 
 
 Gate 35 brings together a calm, cinema-first viewing space and a practical publishing studio in one web app:
 
-- **Viewing & Discovery:** Opens with an asymmetric **Featured Screening** lead above an archive grid, plus **Trending** and **Subscribed** feeds, 14 video categories, live search, watch history, liked reels, and custom playlists.
+### Viewing, Discovery & Watch Page
+- **Curated Screening Feed:** Opens with an asymmetric **Featured Screening** lead above an archive grid, plus **Trending** and **Subscribed** feeds, 14 video categories, live search, watch history, liked reels, and custom playlists.
 - **Screening Room Watch Page:** Streams video with auto-generated English captions via **Mux**, paired with expandable **Programme Notes**, likes/dislikes, channel subscriptions, nested discussion comments, and an **Up Next** queue.
 - **Channel Archives:** Dedicated filmmaker pages with customisable banners, subscriber counts, and channel reel archives.
-- **Gate 35 Studio (`/studio`):** Upload raw videos directly to Mux, monitor live encoding and subtitle statuses (`Ready`, `Preparing`, `Errored`), manage `Public` or `Private` visibility, upload custom thumbnails or channel banners, and optionally trigger AI helpers to draft titles, programme notes (`gpt-4o`), and custom thumbnails (`dall-e-3`).
+
+![Gate 35 — Screening Room Watch Page, Programme Notes, and Up Next Queue](docs/screenshots/gate35-watch-desktop.png)
+
+### Gate 35 Studio (`/studio`)
+- **Creator Editing Bay:** Upload raw videos directly to Mux, monitor live encoding and subtitle statuses (`Ready`, `Encoding`, `Errored`), manage `Public` or `Private` visibility, upload custom thumbnails or channel banners, and optionally trigger AI helpers to draft titles, programme notes (`gpt-4o`), and custom thumbnails (`dall-e-3`).
+
+![Gate 35 Studio — Editing Bay Content Ledger and Mux Tally Statuses](docs/screenshots/gate35-studio-desktop.png)
+
+### Built for Mobile Too
+- **Responsive down to `390px`:** Collapsible navigation drawer, slide-down search bar, stacked Studio cards, and comfortable tap targets across phones, tablets, and desktops.
+
+<p align="center">
+  <img src="docs/screenshots/gate35-home-mobile.png" alt="Gate 35 — Mobile Screening Room View (390px)" width="300" />
+</p>
 
 ---
 
