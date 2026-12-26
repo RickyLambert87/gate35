@@ -24,13 +24,13 @@ const HomeVideosError = () => {
   return (
     <div className="max-w-lg mx-auto my-12 p-8 bg-card border border-status-error/40 border-t-[3px] border-t-status-error rounded-sm text-center flex flex-col items-center gap-3">
       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-status-error">
-        Projection Interrupted
+        Connection Error
       </span>
       <h2 className="font-display text-2xl font-medium text-foreground">
-        Unable to load this screening feed
+        Unable to load videos right now
       </h2>
       <p className="text-sm text-muted-foreground max-w-sm">
-        The server did not respond in time. Please refresh the page to retry loading the archive.
+        The server did not respond in time. Please refresh the page to try again.
       </p>
     </div>
   );
@@ -91,18 +91,18 @@ const HomeVideosSectionSuspense = ({ categoryId }: HomeVideosSectionProps) => {
     return (
       <div className="max-w-lg mx-auto my-12 p-8 bg-card border border-border rounded-sm text-center flex flex-col items-center gap-3">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass">
-          Archive Empty
+          No videos yet
         </span>
         <h2 className="font-display text-2xl font-medium text-foreground">
-          No reels on this programme yet
+          No videos in this category
         </h2>
         <p className="text-sm text-muted-foreground max-w-sm">
-          Upload your first screening in Gate 35 Studio or switch to another category above.
+          Upload your first video in Creator Studio or switch to another category above.
         </p>
         <div className="mt-2 flex items-center gap-3">
           <Button asChild>
             <Link prefetch href="/studio">
-              Open Gate 35 Studio
+              Go to Studio
             </Link>
           </Button>
         </div>
@@ -142,7 +142,7 @@ const HomeVideosSectionSuspense = ({ categoryId }: HomeVideosSectionProps) => {
                   className="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(232,93,42,0.7)]"
                   aria-hidden="true"
                 />
-                Featured Screening
+                Featured Video
               </span>
             </div>
 
@@ -154,7 +154,7 @@ const HomeVideosSectionSuspense = ({ categoryId }: HomeVideosSectionProps) => {
 
             <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
               {featured.description ||
-                "Watch this featured reel in the Gate 35 screening room with full captions and discussion."}
+                "Watch this video with auto-generated captions, likes, and comments."}
             </p>
           </div>
 
@@ -181,12 +181,12 @@ const HomeVideosSectionSuspense = ({ categoryId }: HomeVideosSectionProps) => {
               <Button asChild>
                 <Link prefetch href={`/videos/${featured.id}`}>
                   <PlayIcon className="size-4 fill-current" />
-                  Watch Screening
+                  Watch now
                 </Link>
               </Button>
               <Button variant="secondary" asChild>
                 <Link prefetch href={`/users/${featured.user.id}`}>
-                  Visit Channel
+                  View channel
                 </Link>
               </Button>
             </div>
@@ -194,15 +194,15 @@ const HomeVideosSectionSuspense = ({ categoryId }: HomeVideosSectionProps) => {
         </div>
       </article>
 
-      {/* Remaining Archive Grid */}
+      {/* Remaining Video Grid */}
       {archiveItems.length > 0 && (
         <section>
           <div className="flex items-baseline justify-between gap-3 mb-5 pb-2.5 border-b border-border">
             <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">
-              Latest Screenings
+              Recommended
             </h2>
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#968D7F]">
-              {items.length} {items.length === 1 ? "reel" : "reels"} loaded
+              {items.length} {items.length === 1 ? "video" : "videos"}
             </span>
           </div>
 

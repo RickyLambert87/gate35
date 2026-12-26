@@ -53,7 +53,7 @@ export const VideosSection = () => {
               Studio Feed Error
             </p>
             <p className="text-sm text-muted-foreground">
-              Unable to load your uploaded reels. Please refresh and try again.
+              Unable to load your videos. Please refresh and try again.
             </p>
           </div>
         }
@@ -71,13 +71,13 @@ const VideosSectionSkeleton = () => {
         <TableHeader className="bg-surface-rail">
           <TableRow>
             <TableHead className="pl-5 w-[440px] font-mono text-[11px] uppercase tracking-wider">
-              Reel
+              Video
             </TableHead>
             <TableHead className="font-mono text-[11px] uppercase tracking-wider">
               Visibility
             </TableHead>
             <TableHead className="font-mono text-[11px] uppercase tracking-wider">
-              Mux Status
+              Status
             </TableHead>
             <TableHead className="font-mono text-[11px] uppercase tracking-wider">
               Date
@@ -147,13 +147,13 @@ const VideosSectionSuspense = () => {
     return (
       <div className="p-10 bg-card border border-border rounded-sm text-center flex flex-col items-center gap-2">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass">
-          Editing Bay Empty
+          No videos yet
         </span>
         <h2 className="font-display text-xl font-medium text-foreground">
-          No reels uploaded yet
+          No videos uploaded yet
         </h2>
         <p className="text-sm text-muted-foreground max-w-md">
-          Click Upload Reel in the top bar to send your first video through Mux and start editing metadata.
+          Click Create in the top bar to upload your first video.
         </p>
       </div>
     );
@@ -167,13 +167,13 @@ const VideosSectionSuspense = () => {
           <TableHeader className="bg-surface-rail">
             <TableRow className="hover:bg-surface-rail">
               <TableHead className="pl-5 w-[440px] font-mono text-[11px] uppercase tracking-[0.1em] text-[#968D7F]">
-                Reel
+                Video
               </TableHead>
               <TableHead className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#968D7F]">
                 Visibility
               </TableHead>
               <TableHead className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#968D7F]">
-                Mux Status
+                Status
               </TableHead>
               <TableHead className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#968D7F]">
                 Date
@@ -213,7 +213,7 @@ const VideosSectionSuspense = () => {
                           {video.title}
                         </span>
                         <span className="text-xs text-muted-foreground line-clamp-1">
-                          {video.description || "No programme notes"}
+                          {video.description || "No description"}
                         </span>
                       </div>
                     </div>

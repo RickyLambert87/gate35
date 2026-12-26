@@ -142,7 +142,7 @@ export const VideoRowCard = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <p className="text-xs text-muted-foreground w-fit line-clamp-2">
-                      {data.description ?? "No programme notes"}
+                      {data.description ?? "No description"}
                     </p>
                   </TooltipTrigger>
                   <TooltipContent

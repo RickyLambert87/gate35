@@ -58,14 +58,14 @@ const SearchInputSuspense = ({ onSubmitComplete }: SearchInputProps) => {
     >
       <div className="relative flex-1 min-w-0">
         <label htmlFor="gate35-search-input" className="sr-only">
-          Search screenings, filmmakers, or topics
+          Search videos and channels
         </label>
         <input
           id="gate35-search-input"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           type="text"
-          placeholder="Search screenings, filmmakers, or topics..."
+          placeholder="Search"
           className="w-full h-10 pl-3.5 pr-10 bg-transparent text-sm text-foreground placeholder:text-[#968D7F] focus:outline-none"
         />
         {value && (
@@ -88,7 +88,6 @@ const SearchInputSuspense = ({ onSubmitComplete }: SearchInputProps) => {
         className="px-3.5 h-10 inline-flex items-center gap-1.5 border-l border-border bg-transparent text-muted-foreground font-mono text-[11px] uppercase tracking-[0.08em] hover:bg-card hover:text-foreground disabled:opacity-45 disabled:cursor-not-allowed transition-colors shrink-0"
       >
         <SearchIcon className="size-4" />
-        <span className="hidden sm:inline">Find</span>
       </button>
     </form>
   );

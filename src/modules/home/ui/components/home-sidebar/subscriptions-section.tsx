@@ -46,7 +46,7 @@ export const SubscriptionsSection = () => {
   return (
     <SidebarGroup>
       <SidebarGroupLabel className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#968D7F]">
-        Subscribed Reels
+        Subscriptions
       </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>

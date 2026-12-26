@@ -15,7 +15,7 @@ export const StudioUploadModal = () => {
   const utils = trpc.useUtils();
   const create = trpc.videos.create.useMutation({
     onSuccess: () => {
-      toast.success("Reel created in Studio");
+      toast.success("Video created");
       utils.studio.getMany.invalidate();
     },
     onError: () => {
@@ -33,7 +33,7 @@ export const StudioUploadModal = () => {
   return (
     <>
       <ResponsiveModal
-        title="Upload a new reel"
+        title="Upload a video"
         open={!!create.data?.url}
         onOpenChange={() => create.reset()}
       >
@@ -51,7 +51,7 @@ export const StudioUploadModal = () => {
         disabled={create.isPending}
       >
         {create.isPending ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
-        <span>Upload Reel</span>
+        <span>Create</span>
       </Button>
     </>
   );

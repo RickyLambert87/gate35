@@ -37,15 +37,15 @@ export const StudioUploader = ({
           </div>
           <div className="flex flex-col gap-1.5 text-center">
             <p className="text-sm font-medium text-foreground">
-              Drop your video file into the gate
+              Drag and drop video files to upload
             </p>
             <p className="font-mono text-xs text-[#968D7F]">
-              Reels stay private until you publish them
+              Your videos will be private until you publish them
             </p>
           </div>
           <MuxUploaderFileSelect muxUploader={UPLOADER_ID}>
             <Button type="button" className="rounded-sm">
-              Select video file
+              Select files
             </Button>
           </MuxUploaderFileSelect>
         </div>

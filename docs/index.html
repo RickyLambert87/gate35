@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gate 35 — 35mm Screening Room (Interactive Preview)</title>
+  <title>Gate 35 — Video Streaming &amp; Creator Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -2093,14 +2093,13 @@
     </div>
 
     <form class="search-slot desktop-search" id="desktopSearchForm" role="search">
-      <label for="desktopSearchInput" class="sr-only">Search films and channels</label>
-      <input id="desktopSearchInput" type="search" placeholder="Search screenings, filmmakers, or topics..." autocomplete="off" />
+      <label for="desktopSearchInput" class="sr-only">Search videos and channels</label>
+      <input id="desktopSearchInput" type="search" placeholder="Search" autocomplete="off" />
       <button type="button" class="search-clear-btn" id="desktopSearchClear" aria-label="Clear search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <button type="submit" class="search-submit-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span>Find</span>
+      <button type="submit" class="search-submit-btn" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
     </form>
 
@@ -2123,9 +2122,11 @@
   <!-- Mobile Search Drawer -->
   <div class="mobile-search-bar" id="mobileSearchBar">
     <form class="search-slot" id="mobileSearchForm" role="search">
-      <label for="mobileSearchInput" class="sr-only">Search films and channels</label>
-      <input id="mobileSearchInput" type="search" placeholder="Search Gate 35..." autocomplete="off" />
-      <button type="submit" class="search-submit-btn">Find</button>
+      <label for="mobileSearchInput" class="sr-only">Search videos and channels</label>
+      <input id="mobileSearchInput" type="search" placeholder="Search" autocomplete="off" />
+      <button type="submit" class="search-submit-btn" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
     </form>
   </div>
 
@@ -2137,14 +2138,13 @@
   <div class="app-shell">
     <aside class="projection-rail" id="projectionRail" aria-label="Primary navigation">
       <div class="rail-group">
-        <span class="rail-label">Programme</span>
         <button type="button" class="rail-item" data-screen-link="home" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-          <span class="rail-item-text">Screenings</span>
+          <span class="rail-item-text">Home</span>
         </button>
-        <button type="button" class="rail-item" data-screen-link="watch">
+        <button type="button" class="rail-item" data-feed-filter="subscribed">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="m10 8.5 5 2.5-5 2.5zM8 21h8"/></svg>
-          <span class="rail-item-text">Now Playing</span>
+          <span class="rail-item-text">Subscriptions</span>
         </button>
         <button type="button" class="rail-item" data-feed-filter="trending">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1.5 3.2 5 5.2 5 9.5A5 5 0 0 1 7 12.5c0-1.6.7-3.1 1.7-4.3.2 1.6 1.3 2.5 2.3 2.5C10.5 8.2 11 5.5 12 3z"/></svg>
@@ -2153,19 +2153,27 @@
       </div>
 
       <div class="rail-group">
-        <span class="rail-label">Archive</span>
+        <span class="rail-label">You</span>
+        <button type="button" class="rail-item" data-feed-filter="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span class="rail-item-text">History</span>
+        </button>
+        <button type="button" class="rail-item" data-feed-filter="liked">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+          <span class="rail-item-text">Liked videos</span>
+        </button>
         <button type="button" class="rail-item" data-screen-link="channel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m18 15 3 2-3 2z"/></svg>
-          <span class="rail-item-text">Channel &amp; Playlists</span>
+          <span class="rail-item-text">Playlists</span>
         </button>
         <button type="button" class="rail-item" data-screen-link="studio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
-          <span class="rail-item-text">Gate 35 Studio</span>
+          <span class="rail-item-text">Creator Studio</span>
         </button>
       </div>
 
       <div class="rail-group">
-        <span class="rail-label">Subscribed Reels</span>
+        <span class="rail-label">Subscriptions</span>
         <button type="button" class="rail-item" data-screen-link="channel">
           <span class="creator-dot" style="background:#2A2018;color:#E85D2A;">NL</span>
           <span class="rail-item-text">Northlight Labs</span>
@@ -2193,8 +2201,8 @@
              ================================================================= -->
         <div class="state-view state-active">
 
-          <!-- SCREEN 1: HOME / SCREENING FEED -->
-          <section class="screen-panel active" id="screen-home" aria-label="Home Screenings">
+          <!-- SCREEN 1: HOME FEED -->
+          <section class="screen-panel active" id="screen-home" aria-label="Home">
             <div class="category-strip-wrap">
               <div class="category-strip" id="categoryStrip" role="toolbar" aria-label="Video categories"></div>
               <button type="button" class="cat-scroll-btn" id="catScrollNextBtn" aria-label="Scroll categories right">
@@ -2202,9 +2210,9 @@
               </button>
             </div>
 
-            <!-- Featured Asymmetric Screening Lead -->
+            <!-- Featured Video Lead -->
             <article class="featured-screening" id="featuredLead">
-              <div class="featured-frame" id="featuredWatchTrigger" role="button" tabindex="0" aria-label="Watch featured screening: Rain Over Shinjuku">
+              <div class="featured-frame" id="featuredWatchTrigger" role="button" tabindex="0" aria-label="Watch featured video: Rain Over Shinjuku">
                 <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <linearGradient id="fsky" x1="0" y1="0" x2="1" y2="1">
@@ -2242,7 +2250,7 @@
                   <line x1="24" y1="336" x2="64" y2="336" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
                   <line x1="24" y1="336" x2="24" y2="306" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
                 </svg>
-                <span class="preview-badge">Previewing 35mm Reel</span>
+                <span class="preview-badge">Preview</span>
                 <span class="duration-stamp">18:42</span>
               </div>
 
@@ -2251,7 +2259,7 @@
                   <div class="eyebrow-row">
                     <span class="eyebrow-chip">
                       <span class="tally-dot" aria-hidden="true"></span>
-                      <span>Featured Screening</span>
+                      <span>Featured Video</span>
                     </span>
                     <span class="eyebrow-cat">Film and animation</span>
                   </div>
@@ -2272,10 +2280,10 @@
                   <div class="featured-actions">
                     <button type="button" class="btn btn-primary" data-watch-id="v1">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5 19.5 12 6 19.5z"/></svg>
-                      <span>Watch Screening</span>
+                      <span>Watch now</span>
                     </button>
                     <button type="button" class="btn btn-secondary" id="saveFeaturedBtn">
-                      <span>Save to Playlist</span>
+                      <span>Save to playlist</span>
                     </button>
                   </div>
                 </div>
@@ -2283,8 +2291,8 @@
             </article>
 
             <div class="section-header">
-              <h2 class="section-title" id="feedHeading">Latest Screenings</h2>
-              <span class="section-count" id="feedCountLabel">6 reels in archive</span>
+              <h2 class="section-title" id="feedHeading">Recommended</h2>
+              <span class="section-count" id="feedCountLabel">6 videos</span>
             </div>
 
             <div class="video-grid" id="videoGrid"></div>
@@ -2346,11 +2354,11 @@
                   </div>
                 </div>
 
-                <!-- Programme Notes (Description) -->
+                <!-- Description -->
                 <div class="programme-notes" id="programmeNotes">
                   <div class="programme-notes-head">
                     <span class="mono-meta" style="color:var(--text-primary);" id="watchStats">42,819 views · 24 Dec 2026 · Film and animation</span>
-                    <button type="button" class="mono-meta" style="color:var(--accent-brass);min-height:32px;" id="toggleNotesBtn">Expand notes ↓</button>
+                    <button type="button" class="mono-meta" style="color:var(--accent-brass);min-height:32px;" id="toggleNotesBtn">Show more ↓</button>
                   </div>
                   <p class="notes-text" id="watchDescShort">
                     Shot across four rainy evenings in Shinjuku on 2019-expired Vision3 500T motion picture stock, rated at ISO 800 and scanned on a 4K pin-registered gate.
@@ -2363,7 +2371,7 @@
                 <!-- Comments -->
                 <div class="comments-section">
                   <div class="section-header">
-                    <h2 class="section-title" style="font-size:19px;">Screening Discussion</h2>
+                    <h2 class="section-title" style="font-size:19px;">Comments</h2>
                     <span class="section-count" id="commentCountLabel">2 comments</span>
                   </div>
 
@@ -2371,9 +2379,9 @@
                     <span class="avatar-chip">RK</span>
                     <div class="comment-input-wrap">
                       <label for="commentInput" class="sr-only">Add a comment</label>
-                      <textarea id="commentInput" class="field-textarea" rows="2" placeholder="Add a note to the screening discussion..."></textarea>
+                      <textarea id="commentInput" class="field-textarea" rows="2" placeholder="Add a comment..."></textarea>
                       <div style="display:flex;justify-content:flex-end;">
-                        <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Comment</button>
                       </div>
                     </div>
                   </form>
@@ -2420,9 +2428,9 @@
               </div>
 
               <!-- Up Next Sidebar -->
-              <aside class="upnext-rail" aria-label="Up next screenings">
+              <aside class="upnext-rail" aria-label="Up next videos">
                 <div class="eyebrow-row" style="margin-bottom:4px;">
-                  <span>Up Next in Queue</span>
+                  <span>Up next</span>
                 </div>
                 <div id="upNextList" style="display:flex;flex-direction:column;gap:14px;"></div>
               </aside>
@@ -2435,35 +2443,35 @@
               <div>
                 <div class="eyebrow-row" style="margin-bottom:6px;">
                   <span class="tally-dot" aria-hidden="true"></span>
-                  <span>Gate 35 Studio · Editing Bay</span>
+                  <span>Creator Studio</span>
                 </div>
-                <h1 class="section-title" style="font-size:28px;">Channel Content</h1>
+                <h1 class="section-title" style="font-size:28px;">Channel content</h1>
                 <p style="margin:4px 0 0;color:var(--text-secondary);font-size:14px;">
-                  Upload reels via Mux, monitor encoding and English captions, and run AI studio helpers.
+                  Upload videos, monitor processing and captions, and edit video details with AI helpers.
                 </p>
               </div>
 
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                 <div class="studio-tabs" role="tablist">
-                  <button type="button" class="studio-tab" role="tab" id="tabLedger" aria-selected="true">Content Ledger</button>
-                  <button type="button" class="studio-tab" role="tab" id="tabEditor" aria-selected="false">Edit Video &amp; AI Desk</button>
+                  <button type="button" class="studio-tab" role="tab" id="tabLedger" aria-selected="true">Videos</button>
+                  <button type="button" class="studio-tab" role="tab" id="tabEditor" aria-selected="false">Video details</button>
                 </div>
                 <button type="button" class="btn btn-primary" id="openUploadModalBtn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-                  <span>Upload Reel</span>
+                  <span>Create</span>
                 </button>
               </div>
             </div>
 
-            <!-- Studio Subview A: Ledger Table + Mobile Cards -->
+            <!-- Studio Subview A: Videos Table + Mobile Cards -->
             <div id="studioLedgerPane">
               <div class="ledger-wrap">
                 <table class="ledger-table">
                   <thead>
                     <tr>
-                      <th>Reel</th>
+                      <th>Video</th>
                       <th>Visibility</th>
-                      <th>Mux Status</th>
+                      <th>Status</th>
                       <th>Date</th>
                       <th class="num">Views</th>
                       <th class="num">Comments</th>
@@ -2476,16 +2484,16 @@
               <div class="ledger-mobile-list" id="studioMobileList"></div>
             </div>
 
-            <!-- Studio Subview B: Edit Video & AI Assistant Desk -->
+            <!-- Studio Subview B: Video Details & AI Helpers -->
             <div id="studioEditorPane" style="display:none;">
               <div class="editor-grid">
                 <form class="editor-panel" id="studioEditForm">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                     <div>
-                      <h2 class="section-title" style="font-size:20px;">Video Details</h2>
-                      <span class="mono-meta">Editing reel · Auto-captions linked</span>
+                      <h2 class="section-title" style="font-size:20px;">Video details</h2>
+                      <span class="mono-meta">Manage title, description, thumbnail, and visibility</span>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
                   </div>
 
                   <div class="field-group">
@@ -2493,7 +2501,7 @@
                       <label for="studioTitleInput" class="field-label">Title</label>
                       <button type="button" class="ai-trigger-btn" id="aiTitleBtn">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
-                        <span>AI Title from Transcript</span>
+                        <span>Generate with AI</span>
                       </button>
                     </div>
                     <input id="studioTitleInput" class="field-input" value="Rain Over Shinjuku: Shooting Night Neon on Expired 500T" />
@@ -2504,7 +2512,7 @@
                       <label for="studioDescInput" class="field-label">Description</label>
                       <button type="button" class="ai-trigger-btn" id="aiDescBtn">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
-                        <span>AI Programme Notes</span>
+                        <span>Generate with AI</span>
                       </button>
                     </div>
                     <textarea id="studioDescInput" class="field-textarea" rows="5">Shot across four rainy evenings in Shinjuku on 2019-expired Vision3 500T motion picture stock, rated at ISO 800 and scanned on a 4K pin-registered gate.</textarea>
@@ -2512,19 +2520,19 @@
 
                   <div class="field-group">
                     <div class="field-label-row">
-                      <span class="field-label">Thumbnail Frame</span>
+                      <span class="field-label">Thumbnail</span>
                       <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button type="button" class="ai-trigger-btn" id="aiThumbBtn">
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
                           <span>AI Thumbnail</span>
                         </button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="uploadThumbBtn">Upload Frame</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="uploadThumbBtn">Upload thumbnail</button>
                       </div>
                     </div>
                     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
                       <div style="width:176px;aspect-ratio:16/9;border:1px solid var(--border-strong);border-radius:var(--radius-xs);overflow:hidden;" id="studioThumbPreview"></div>
                       <p class="mono-meta" style="margin:0;max-width:260px;line-height:1.6;">
-                        Stored on UploadThing. Restore the original Mux frame anytime if needed.
+                        Stored with UploadThing. You can restore the default Mux thumbnail anytime.
                       </p>
                     </div>
                   </div>
@@ -2546,19 +2554,19 @@
                     <div style="aspect-ratio:16/9;background:#070605;position:relative;" id="studioMonitorArt"></div>
                     <div class="monitor-specs">
                       <div class="spec-row">
-                        <span class="spec-label">Screening Link</span>
+                        <span class="spec-label">Video link</span>
                         <div class="spec-value-row">
                           <span class="mono-meta" style="color:var(--accent-brass);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://gate35.app/videos/v1</span>
                           <button type="button" class="btn btn-secondary btn-sm" id="copyLinkBtn">Copy</button>
                         </div>
                       </div>
                       <div class="spec-row">
-                        <span class="spec-label">Mux Video Status</span>
+                        <span class="spec-label">Video status</span>
                         <span class="status-badge status-ready" style="width:fit-content;"><span class="status-dot"></span>Ready</span>
                       </div>
                       <div class="spec-row">
-                        <span class="spec-label">English Subtitles</span>
-                        <span class="status-badge status-ready" style="width:fit-content;"><span class="status-dot"></span>Track Ready</span>
+                        <span class="spec-label">Subtitles</span>
+                        <span class="status-badge status-ready" style="width:fit-content;"><span class="status-dot"></span>Ready</span>
                       </div>
                     </div>
                   </div>
@@ -2567,8 +2575,8 @@
                     <div class="field-group">
                       <label for="studioVisibilitySelect" class="field-label">Visibility</label>
                       <select id="studioVisibilitySelect" class="field-select">
-                        <option value="public" selected>Public — Visible in screenings</option>
-                        <option value="private">Private — Only visible in Studio</option>
+                        <option value="public" selected>Public — Anyone can watch</option>
+                        <option value="private">Private — Only you in Studio</option>
                       </select>
                     </div>
                   </div>
@@ -2598,7 +2606,6 @@
                   <line x1="1000" y1="0" x2="1000" y2="220"/>
                 </g>
               </svg>
-              <span class="channel-banner-caption">35mm Archive · London / Tokyo</span>
             </div>
 
             <div class="channel-header">
@@ -2606,18 +2613,18 @@
                 <div class="channel-avatar-lg">NL</div>
                 <div>
                   <h1 class="section-title" style="font-size:28px;">Northlight Labs</h1>
-                  <p class="mono-meta" style="margin:4px 0 0;">18.4K subscribers · 14 reels · Curated analogue &amp; documentary cinema</p>
+                  <p class="mono-meta" style="margin:4px 0 0;">18.4K subscribers · 14 videos</p>
                 </div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary" id="channelSubBtn">Subscribed</button>
-                <button type="button" class="btn btn-secondary" data-screen-link="studio">Open Studio</button>
+                <button type="button" class="btn btn-secondary" data-screen-link="studio">Go to studio</button>
               </div>
             </div>
 
             <div class="section-header">
-              <h2 class="section-title">Curated Playlists</h2>
-              <span class="section-count">3 collections</span>
+              <h2 class="section-title">Playlists</h2>
+              <span class="section-count">3 playlists</span>
             </div>
             <div class="playlist-grid" id="playlistGrid"></div>
           </section>
@@ -2627,7 +2634,7 @@
         <!-- =================================================================
              STATE 2: LOADING SKELETONS (WARM OBSIDIAN SHIMMER)
              ================================================================= -->
-        <div class="state-view state-loading" aria-busy="true" aria-label="Loading screenings">
+        <div class="state-view state-loading" aria-busy="true" aria-label="Loading videos">
           <div style="display:flex;gap:10px;margin-bottom:24px;overflow:hidden;">
             <div class="skeleton" style="width:74px;height:36px;"></div>
             <div class="skeleton" style="width:128px;height:36px;"></div>
@@ -2661,7 +2668,7 @@
         </div>
 
         <!-- =================================================================
-             STATE 3: EMPTY ARCHIVE STATE
+             STATE 3: EMPTY STATE
              ================================================================= -->
         <div class="state-view state-empty">
           <div class="state-card">
@@ -2671,12 +2678,12 @@
               <circle cx="32" cy="24" r="5" stroke="#ACA395" stroke-width="1.5"/>
               <line x1="24" y1="32" x2="40" y2="16" stroke="#E85D2A" stroke-width="1.5"/>
             </svg>
-            <span class="mono-meta" style="color:var(--accent-brass);letter-spacing:0.12em;text-transform:uppercase;">Archive Empty</span>
-            <h2>No reels on this programme yet</h2>
-            <p>Nothing matches this filter right now. Upload your first screening in Gate 35 Studio or browse all categories.</p>
+            <span class="mono-meta" style="color:var(--accent-brass);letter-spacing:0.12em;text-transform:uppercase;">No videos yet</span>
+            <h2>No videos in this category</h2>
+            <p>Nothing matches this filter right now. Upload your first video in Creator Studio or browse all categories.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-              <button type="button" class="btn btn-primary" data-set-state="active">Show All Screenings</button>
-              <button type="button" class="btn btn-secondary" id="emptyUploadBtn">Open Studio</button>
+              <button type="button" class="btn btn-primary" data-set-state="active">Show all videos</button>
+              <button type="button" class="btn btn-secondary" id="emptyUploadBtn">Go to studio</button>
             </div>
           </div>
         </div>
@@ -2691,11 +2698,11 @@
               <path d="M28 13v11" stroke="#E55B5B" stroke-width="2.2" stroke-linecap="square"/>
               <circle cx="28" cy="30" r="1.8" fill="#E55B5B"/>
             </svg>
-            <span class="mono-meta" style="color:var(--status-error);letter-spacing:0.12em;text-transform:uppercase;">Projection Interrupted</span>
-            <h2>Unable to load this screening feed</h2>
-            <p>The server did not respond in time (database or Mux webhook timeout). Your saved work is safe — try reloading the reel list.</p>
+            <span class="mono-meta" style="color:var(--status-error);letter-spacing:0.12em;text-transform:uppercase;">Connection Error</span>
+            <h2>Unable to load videos right now</h2>
+            <p>The server did not respond in time. Please try again in a moment.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-              <button type="button" class="btn btn-primary" data-set-state="active">Retry Connection</button>
+              <button type="button" class="btn btn-primary" data-set-state="active">Try again</button>
             </div>
           </div>
         </div>
@@ -2711,8 +2718,8 @@
     <div class="modal-dialog">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <span class="mono-meta" style="color:var(--accent-brass);text-transform:uppercase;letter-spacing:0.1em;">Mux Ingest</span>
-          <h2 id="uploadModalTitle" class="section-title" style="font-size:21px;margin-top:2px;">Upload a New Reel</h2>
+          <span class="mono-meta" style="color:var(--accent-brass);text-transform:uppercase;letter-spacing:0.1em;">Video Upload</span>
+          <h2 id="uploadModalTitle" class="section-title" style="font-size:21px;margin-top:2px;">Upload a video</h2>
         </div>
         <button type="button" class="icon-btn" id="closeUploadModalBtn" aria-label="Close modal">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -2720,26 +2727,26 @@
       </div>
       <div class="dropzone">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <strong style="font-size:15px;">Drop your video file into the gate</strong>
-        <span class="mono-meta">MP4, MOV or WebM · Encoded privately until you publish</span>
-        <button type="button" class="btn btn-primary btn-sm" id="simulateUploadBtn" style="margin-top:6px;">Select File (Simulate Upload)</button>
+        <strong style="font-size:15px;">Drag and drop video files to upload</strong>
+        <span class="mono-meta">MP4, MOV or WebM · Private until you publish</span>
+        <button type="button" class="btn btn-primary btn-sm" id="simulateUploadBtn" style="margin-top:6px;">Select files</button>
       </div>
     </div>
   </div>
 
   <!-- =======================================================================
-       PROTOTYPE INSPECTOR BAR (STEP 2/3 REVIEW ONLY — NOT PART OF FINAL APP)
+       PREVIEW BAR
        ======================================================================= -->
-  <div class="proto-bar" role="region" aria-label="Prototype screen and state switcher">
+  <div class="proto-bar" role="region" aria-label="Preview page and state switcher">
     <div class="proto-group">
-      <span class="proto-tag">Screens</span>
+      <span class="proto-tag">Pages</span>
       <button type="button" class="proto-pill" data-proto-screen="home" aria-pressed="true">Home</button>
       <button type="button" class="proto-pill" data-proto-screen="watch" aria-pressed="false">Watch</button>
       <button type="button" class="proto-pill" data-proto-screen="studio" aria-pressed="false">Studio</button>
       <button type="button" class="proto-pill" data-proto-screen="channel" aria-pressed="false">Channel</button>
     </div>
     <div class="proto-group">
-      <span class="proto-tag">UI State</span>
+      <span class="proto-tag">State</span>
       <button type="button" class="proto-pill" data-set-state="active" aria-pressed="true">Active</button>
       <button type="button" class="proto-pill" data-set-state="loading" aria-pressed="false">Loading</button>
       <button type="button" class="proto-pill" data-set-state="empty" aria-pressed="false">Empty</button>
@@ -2957,14 +2964,14 @@
         feedHeading.textContent = q
           ? `Results for “${searchQuery}”`
           : activeCategory === "All"
-            ? "Latest Screenings"
+            ? "Recommended"
             : activeCategory;
-        feedCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "reel" : "reels"} in archive`;
+        feedCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "video" : "videos"}`;
 
         if (filtered.length === 0) {
           videoGrid.innerHTML = `
             <div style="grid-column:1/-1;padding:32px;background:var(--surface-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-xs);text-align:center;">
-              <p style="margin:0 0 12px;color:var(--text-secondary);">No screenings found in this category or search filter.</p>
+              <p style="margin:0 0 12px;color:var(--text-secondary);">No videos found for this category or search.</p>
               <button type="button" class="btn btn-secondary btn-sm" id="resetFilterBtn">Reset Filters</button>
             </div>
           `;
@@ -3039,8 +3046,8 @@
       // Render Studio Ledger + Mobile List
       function statusHTML(status) {
         if (status === "ready") return `<span class="status-badge status-ready"><span class="status-dot"></span>Ready</span>`;
-        if (status === "processing") return `<span class="status-badge status-processing"><span class="status-dot"></span>Encoding</span>`;
-        return `<span class="status-badge status-error"><span class="status-dot"></span>Errored</span>`;
+        if (status === "processing") return `<span class="status-badge status-processing"><span class="status-dot"></span>Processing</span>`;
+        return `<span class="status-badge status-error"><span class="status-dot"></span>Error</span>`;
       }
 
       function renderStudio() {
@@ -3102,7 +3109,7 @@
                 <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(p.theme)}</svg>
                 <div class="playlist-count-ribbon">
                   <span style="font-size:18px;font-weight:600;color:var(--text-primary);">${p.count}</span>
-                  <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-brass);">Reels</span>
+                  <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-brass);">Videos</span>
                 </div>
               </div>
             </div>
@@ -3287,11 +3294,18 @@
 
         const feedFilter = e.target.closest("[data-feed-filter]");
         if (feedFilter) {
+          const labels = {
+            trending: "Trending",
+            subscribed: "Subscriptions",
+            history: "History",
+            liked: "Liked videos",
+          };
+          const chosen = labels[feedFilter.dataset.feedFilter] || "Recommended";
           activeCategory = "All";
           renderCategories();
           setScreen("home");
-          feedHeading.textContent = "Trending Screenings";
-          showToast("Showing Trending reels");
+          feedHeading.textContent = chosen;
+          showToast(`Showing ${chosen}`);
           return;
         }
 
@@ -3364,7 +3378,7 @@
       document.getElementById("toggleNotesBtn").addEventListener("click", () => {
         const notes = document.getElementById("programmeNotes");
         const expanded = notes.classList.toggle("expanded");
-        document.getElementById("toggleNotesBtn").textContent = expanded ? "Collapse notes ↑" : "Expand notes ↓";
+        document.getElementById("toggleNotesBtn").textContent = expanded ? "Show less ↑" : "Show more ↓";
       });
 
       document.getElementById("commentForm").addEventListener("submit", (e) => {
@@ -3389,33 +3403,33 @@
         input.value = "";
         const count = document.getElementById("commentList").children.length;
         document.getElementById("commentCountLabel").textContent = `${count} comments`;
-        showToast("Comment posted to screening discussion");
+        showToast("Comment posted");
       });
 
       // Studio AI & Form helpers
       document.getElementById("aiTitleBtn").addEventListener("click", () => {
         document.getElementById("studioTitleInput").value = "Midnight 500T: Metering Wet Shinjuku Streets on 35mm Film";
-        showToast("AI generated a sharper title from the Mux transcript");
+        showToast("AI generated a title from the transcript");
       });
 
       document.getElementById("aiDescBtn").addEventListener("click", () => {
         document.getElementById("studioDescInput").value = "An on-location 35mm night study across Shinjuku. Covers exposure metering on rain-slicked tarmac, tungsten colour casts, and warm highlight preservation in grading.";
-        showToast("AI drafted programme notes from the transcript");
+        showToast("AI generated a description from the transcript");
       });
 
       document.getElementById("aiThumbBtn").addEventListener("click", () => {
         document.getElementById("studioThumbPreview").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG("coast")}</svg>`;
-        showToast("AI thumbnail job triggered via Upstash Workflow");
+        showToast("AI thumbnail job started");
       });
 
-      document.getElementById("uploadThumbBtn").addEventListener("click", () => showToast("UploadThing frame picker ready"));
-      document.getElementById("copyLinkBtn").addEventListener("click", () => showToast("Screening link copied"));
+      document.getElementById("uploadThumbBtn").addEventListener("click", () => showToast("Thumbnail uploader ready"));
+      document.getElementById("copyLinkBtn").addEventListener("click", () => showToast("Video link copied"));
       document.getElementById("studioEditForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        showToast("Reel metadata saved");
+        showToast("Video updated");
       });
 
-      document.getElementById("saveFeaturedBtn").addEventListener("click", () => showToast("Saved to Late-Night 35mm Essays"));
+      document.getElementById("saveFeaturedBtn").addEventListener("click", () => showToast("Saved to playlist"));
       document.getElementById("watchSaveBtn").addEventListener("click", () => showToast("Added to playlist"));
       document.getElementById("emptyUploadBtn").addEventListener("click", () => setScreen("studio"));
       document.getElementById("channelSubBtn").addEventListener("click", (e) => {
@@ -3433,7 +3447,7 @@
       });
       document.getElementById("simulateUploadBtn").addEventListener("click", () => {
         uploadModal.classList.remove("open");
-        showToast("Reel queued for Mux encoding");
+        showToast("Video uploaded for processing");
       });
 
       document.addEventListener("keydown", (e) => {

@@ -34,11 +34,11 @@ export const VideoDescription = ({
         <span className="inline-flex items-center gap-1 font-mono text-xs text-brass">
           {isExpanded ? (
             <>
-              Collapse notes <ChevronUpIcon className="size-3.5" />
+              Show less <ChevronUpIcon className="size-3.5" />
             </>
           ) : (
             <>
-              Expand notes <ChevronDownIcon className="size-3.5" />
+              Show more <ChevronDownIcon className="size-3.5" />
             </>
           )}
         </span>
@@ -50,7 +50,7 @@ export const VideoDescription = ({
           !isExpanded && "line-clamp-2"
         )}
       >
-        {description || "No programme notes provided for this screening."}
+        {description || "No description"}
       </p>
     </div>
   );

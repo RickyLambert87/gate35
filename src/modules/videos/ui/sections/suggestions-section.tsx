@@ -23,7 +23,7 @@ export const SuggestionsSection = ({
     <Suspense fallback={<SuggestionsSectionSkeleton />}>
       <ErrorBoundary
         fallback={
-          <p className="text-sm text-muted-foreground">Unable to load up-next queue.</p>
+          <p className="text-sm text-muted-foreground">Unable to load suggestions.</p>
         }
       >
         <SuggestionsSectionSuspense videoId={videoId} isManual={isManual} />
@@ -36,7 +36,7 @@ export const SuggestionsSectionSkeleton = () => {
   return (
     <div className="bg-surface-rail border border-border rounded-sm p-4">
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass mb-4">
-        Up Next in Queue
+        Up next
       </p>
       <div className="hidden md:block space-y-4">
         {Array.from({ length: 6 }).map((_, index) => (
@@ -69,7 +69,7 @@ const SuggestionsSectionSuspense = ({
   return (
     <div className="bg-surface-rail border border-border rounded-sm p-4">
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass mb-4">
-        Up Next in Queue
+        Up next
       </p>
       <div className="hidden md:block space-y-4">
         {suggestions.pages.flatMap((page) =>

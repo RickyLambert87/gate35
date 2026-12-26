@@ -29,9 +29,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gate 35 — 35mm Screening Room",
+  title: "Gate 35 — Video Streaming & Creator Studio",
   description:
-    "Independent video screenings and Gate 35 Studio — warm cinema streaming, curated reels, and creator tools.",
+    "Watch videos, follow channels, build playlists, and publish in Gate 35 Studio.",
   icons: {
     icon: "/logo.svg",
   },

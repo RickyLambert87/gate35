@@ -28,7 +28,7 @@ export const VideoMenu = ({
   const onShare = () => {
     const fullUrl = `${APP_URL}/videos/${videoId}`;
     navigator.clipboard.writeText(fullUrl);
-    toast.success("Screening link copied to clipboard");
+    toast.success("Link copied to clipboard");
   };
 
   return (

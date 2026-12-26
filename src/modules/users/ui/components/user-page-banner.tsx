@@ -46,9 +46,6 @@ export const UserPageBanner = ({ user }: UserPageBannerProps) => {
         {!user.bannerUrl && (
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(232,93,42,0.22),transparent_55%)]" />
         )}
-        <span className="pointer-events-none absolute left-4 bottom-3 px-2.5 py-1 bg-[#0A0908]/80 border border-border-strong rounded-[2px] font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground max-w-[calc(100%-2rem)] truncate">
-          Gate 35 Channel Archive
-        </span>
         {user.clerkId === userId && (
           <Button
             onClick={() => setIsBannerUploadModalOpen(true)}

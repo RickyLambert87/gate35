@@ -21,7 +21,7 @@ export const CommentsSection = ({ videoId }: CommentsSectionProps) => {
       <ErrorBoundary
         fallback={
           <p className="mt-6 text-sm text-muted-foreground">
-            Unable to load screening discussion.
+            Unable to load comments.
           </p>
         }
       >
@@ -57,7 +57,7 @@ const CommentsSectionSuspense = ({ videoId }: CommentsSectionProps) => {
       <div className="flex flex-col gap-6">
         <div className="flex items-baseline justify-between pb-2.5 border-b border-border">
           <h2 className="font-display text-xl font-medium tracking-tight text-foreground">
-            Screening Discussion
+            Comments
           </h2>
           <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#968D7F]">
             {totalCount} {totalCount === 1 ? "comment" : "comments"}

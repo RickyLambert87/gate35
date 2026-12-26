@@ -25,7 +25,7 @@ export const PlaylistInfo = ({ data }: PlaylistInfoProps) => {
           {data.name}
         </h3>
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#968D7F] mt-1">
-          Curated collection
+          Playlist
         </p>
         <p className="font-mono text-xs text-brass mt-1">View full playlist →</p>
       </div>

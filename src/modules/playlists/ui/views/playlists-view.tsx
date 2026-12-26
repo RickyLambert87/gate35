@@ -19,19 +19,16 @@ export const PlaylistsView = () => {
       />
       <div className="flex justify-between items-end gap-4 pb-4 border-b border-border flex-wrap">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass mb-1">
-            Your Archive
-          </p>
           <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
-            Curated Playlists
+            Playlists
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Collections you have assembled on Gate 35
+            Collections you have created
           </p>
         </div>
         <Button onClick={() => setCreateModalOpen(true)}>
           <PlusIcon className="size-4" />
-          <span>New Playlist</span>
+          <span>New playlist</span>
         </Button>
       </div>
       <PlaylistsSection />

@@ -75,14 +75,14 @@ export const UserPageInfo = ({ user }: UserPageInfoProps) => {
             <div className="flex items-center gap-1.5 font-mono text-xs text-[#968D7F] mt-1">
               <span>{user.subscriberCount} subscribers</span>
               <span>·</span>
-              <span>{user.videoCount} reels</span>
+              <span>{user.videoCount} videos</span>
             </div>
           </div>
         </div>
         {userId === user.clerkId ? (
           <Button variant="brass" asChild className="w-full mt-4">
             <Link prefetch href="/studio">
-              Open Gate 35 Studio
+              Go to studio
             </Link>
           </Button>
         ) : (
@@ -120,7 +120,7 @@ export const UserPageInfo = ({ user }: UserPageInfoProps) => {
             <div className="flex items-center gap-2 font-mono text-xs text-[#968D7F] mt-2">
               <span>{user.subscriberCount} subscribers</span>
               <span>·</span>
-              <span>{user.videoCount} reels</span>
+              <span>{user.videoCount} videos</span>
             </div>
           </div>
         </div>
@@ -129,7 +129,7 @@ export const UserPageInfo = ({ user }: UserPageInfoProps) => {
           {userId === user.clerkId ? (
             <Button variant="brass" asChild>
               <Link prefetch href="/studio">
-                Open Gate 35 Studio
+                Go to studio
               </Link>
             </Button>
           ) : (

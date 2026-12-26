@@ -22,13 +22,13 @@ const items = [
     auth: true,
   },
   {
-    title: "Liked reels",
+    title: "Liked videos",
     url: "/playlists/liked",
     icon: ThumbsUpIcon,
     auth: true,
   },
   {
-    title: "All playlists",
+    title: "Playlists",
     url: "/playlists",
     icon: ListVideoIcon,
     auth: true,
@@ -43,7 +43,7 @@ export const PersonalSection = () => {
   return (
     <SidebarGroup>
       <SidebarGroupLabel className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#968D7F]">
-        Archive
+        You
       </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>

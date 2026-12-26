@@ -2,11 +2,11 @@
 
 > **Live Interactive Preview:** **[Open Gate 35 → https://rickylambert87.github.io/gate35/](https://rickylambert87.github.io/gate35/)**
 >
-> Explore the Home screening feed, Watch page, Gate 35 Studio, Channel archive, and responsive mobile layout straight in your browser — no login or API keys required.
+> Explore the Home feed, Watch page, Creator Studio, Channel & Playlists, and responsive mobile layout straight in your browser — no login or API keys required.
 
-![Gate 35 — 35mm Screening Room Home Feed](docs/screenshots/gate35-home-desktop.png)
+![Gate 35 — Home Feed](docs/screenshots/gate35-home-desktop.png)
 
-**Gate 35** is a full-stack independent video-streaming platform and creator editing bay (**Gate 35 Studio**), styled as a warm 35mm cinema screening room.
+**Gate 35** is a full-stack video-streaming platform and Creator Studio (**Gate 35 Studio**) with a familiar YouTube-style layout dressed in a warm dark-cinema colour palette.
 
 - **Direct Portfolio / Live Preview URL:** https://rickylambert87.github.io/gate35/ *(hosted on GitHub Pages from `docs/index.html`)*
 - **Full-Stack Live App:** Deploy this repository on **Vercel** with the `.env.local` keys below for live Neon PostgreSQL, Clerk auth, Mux streaming, UploadThing uploads, and Upstash workflows.
@@ -17,25 +17,25 @@ Built with **Next.js 15**, **React 19**, **tRPC**, **PostgreSQL (Neon + Drizzle 
 
 ## What Gate 35 Is For
 
-Gate 35 brings together a calm, cinema-first viewing space and a practical publishing studio in one web app:
+Gate 35 combines a familiar YouTube-style watching experience and a creator publishing dashboard in one web app:
 
-### Viewing, Discovery & Watch Page
-- **Curated Screening Feed:** Opens with an asymmetric **Featured Screening** lead above an archive grid, plus **Trending** and **Subscribed** feeds, 14 video categories, live search, watch history, liked reels, and custom playlists.
-- **Screening Room Watch Page:** Streams video with auto-generated English captions via **Mux**, paired with expandable **Programme Notes**, likes/dislikes, channel subscriptions, nested discussion comments, and an **Up Next** queue.
-- **Channel Archives:** Dedicated filmmaker pages with customisable banners, subscriber counts, and channel reel archives.
+### Home, Discovery & Watch Page
+- **Home & Feeds:** Opens with a **Featured Video** hero above a **Recommended** video grid, plus **Subscriptions** and **Trending** feeds, 14 categories, live search, watch **History**, **Liked videos**, and custom **Playlists**.
+- **Watch Page:** Streams video with auto-generated English captions via **Mux**, alongside expandable descriptions, likes/dislikes, channel subscriptions, nested comments & replies, and an **Up next** sidebar.
+- **Channel Pages:** Dedicated creator pages with customisable banners, subscriber counts, and channel videos.
 
-![Gate 35 — Screening Room Watch Page, Programme Notes, and Up Next Queue](docs/screenshots/gate35-watch-desktop.png)
+![Gate 35 — Watch Page, Description, Comments, and Up Next](docs/screenshots/gate35-watch-desktop.png)
 
-### Gate 35 Studio (`/studio`)
-- **Creator Editing Bay:** Upload raw videos directly to Mux, monitor live encoding and subtitle statuses (`Ready`, `Encoding`, `Errored`), manage `Public` or `Private` visibility, upload custom thumbnails or channel banners, and optionally trigger AI helpers to draft titles, programme notes (`gpt-4o`), and custom thumbnails (`dall-e-3`).
+### Creator Studio (`/studio`)
+- **Video Management:** Upload videos directly to Mux, track live processing and subtitle statuses (`Ready`, `Processing`, `Error`), set `Public` or `Private` visibility, upload custom thumbnails or channel banners, and optionally trigger AI helpers to generate titles, descriptions (`gpt-4o`), and custom thumbnails (`dall-e-3`).
 
-![Gate 35 Studio — Editing Bay Content Ledger and Mux Tally Statuses](docs/screenshots/gate35-studio-desktop.png)
+![Gate 35 Studio — Channel Content and Status Tracking](docs/screenshots/gate35-studio-desktop.png)
 
 ### Built for Mobile Too
-- **Responsive down to `390px`:** Collapsible navigation drawer, slide-down search bar, stacked Studio cards, and comfortable tap targets across phones, tablets, and desktops.
+- **Responsive down to `390px`:** Collapsible sidebar drawer, slide-down search bar, stacked Studio cards, and comfortable tap targets across phones, tablets, and desktops.
 
 <p align="center">
-  <img src="docs/screenshots/gate35-home-mobile.png" alt="Gate 35 — Mobile Screening Room View (390px)" width="300" />
+  <img src="docs/screenshots/gate35-home-mobile.png" alt="Gate 35 — Mobile Home View (390px)" width="300" />
 </p>
 
 ---
@@ -55,7 +55,7 @@ You do not have to set up paid AI features just to run the app:
 | :--- | :--- | :--- |
 | **Minimum to load pages** | **Neon** + **Clerk** | Homepage, feeds, categories, and layouts load at `http://localhost:3000`. |
 | **Full app (free tiers)** | Add **ngrok**, **Upstash Redis**, **Mux**, and **UploadThing** | Signing in (user sync), commenting, liking, playlists, video uploads, streaming, captions, and custom thumbnails/banners. |
-| **Optional (paid credits)** | Add **Upstash QStash** + **OpenAI** | The **AI Title**, **AI Notes**, and **AI-generated frame** buttons inside Gate 35 Studio. Everything else works without these. |
+| **Optional (paid credits)** | Add **Upstash QStash** + **OpenAI** | The **AI Title**, **AI Description**, and **AI-generated** thumbnail buttons inside Creator Studio. Everything else works without these. |
 
 ---
 
@@ -112,7 +112,7 @@ Setting up **ngrok first** saves time because later steps ask for your public tu
 | 4 | **Mux** | Stores, encodes, and streams video files, and generates English captions. | Yes (dev/test tier) | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_WEBHOOK_SECRET` |
 | 5 | **UploadThing** | Stores uploaded images (custom thumbnails and channel banners). | Yes | `UPLOADTHING_TOKEN` |
 | 6 | **Upstash** | Rate-limits signed-in API requests (Redis) and runs background AI jobs (QStash / Workflow). | Yes | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY`, `UPSTASH_WORKFLOW_URL` |
-| 7 | **OpenAI** *(Optional)* | Generates AI titles, programme notes, and thumbnails in Studio. | Paid prepaid credits (usually $5 min; separate from ChatGPT Plus) | `OPENAI_API_KEY` |
+| 7 | **OpenAI** *(Optional)* | Generates AI titles, descriptions, and thumbnails in Studio. | Paid prepaid credits (usually $5 min; separate from ChatGPT Plus) | `OPENAI_API_KEY` |
 
 ---
 
@@ -239,7 +239,7 @@ Gate 35 uses **UploadThing v7**, which requires one single `UPLOADTHING_TOKEN` (
 
 **Key to add:** `OPENAI_API_KEY`
 
-> **Cost note:** OpenAI API billing uses prepaid credits on the OpenAI Platform — it is **separate** from a ChatGPT Plus subscription. Gate 35 only calls OpenAI when you click the **AI Title**, **AI Notes**, or **AI-generated frame** buttons inside Studio. If you leave `OPENAI_API_KEY=` blank, the rest of Gate 35 still works normally.
+> **Cost note:** OpenAI API billing uses prepaid credits on the OpenAI Platform — it is **separate** from a ChatGPT Plus subscription. Gate 35 only calls OpenAI when you click the **AI Title**, **AI Description**, or **AI-generated** thumbnail buttons inside Studio. If you leave `OPENAI_API_KEY=` blank, the rest of Gate 35 still works normally.
 
 1. **Browser:** Go to [https://platform.openai.com/](https://platform.openai.com/) and sign in (or sign up).
 2. Open **Settings** (gear icon) → **Billing**, add a payment method, and load a small starter balance (typically $5 minimum). Turn off auto-reload if you want a strict spending limit.
@@ -278,7 +278,7 @@ Gate 35 uses **UploadThing v7**, which requires one single `UPLOADTHING_TOKEN` (
 
 ### Webhook 2: Mux Video Processing (`/api/videos/webhook`)
 
-**Why this matters:** After you upload a reel in Studio, Mux sends updates to this endpoint to mark the video `Ready`, save its duration and playback ID, copy thumbnails into UploadThing, and attach the English caption track.
+**Why this matters:** After you upload a video in Studio, Mux sends updates to this endpoint to mark the video `Ready`, save its duration and playback ID, copy thumbnails into UploadThing, and attach the English caption track.
 
 1. **Browser:** Open [https://dashboard.mux.com/](https://dashboard.mux.com/) in the **same environment** (`Development`) where you created your Mux token.
 2. In the bottom-left sidebar, click **Settings** → **Webhooks**, then click **Create new webhook**.
@@ -390,5 +390,5 @@ Open your **Browser** and visit [http://localhost:3000](http://localhost:3000). 
 - **`UNAUTHORIZED` after signing in:** Your Clerk user was probably created before the Clerk webhook or ngrok was running. Delete that test user in **Clerk Dashboard → Users**, confirm ngrok + `bun run dev` are running, and sign up again.
 - **Custom thumbnails or banners upload in UploadThing but never appear in the app locally:** Add this optional line to `.env.local` using your ngrok URL and restart the dev server:
   `UPLOADTHING_CALLBACK_URL=https://your-domain.ngrok-free.dev`
-- **AI Title / AI Notes buttons are disabled in Studio:** Those buttons unlock once Mux finishes generating the English subtitle track (`video.asset.track.ready`). Wait a moment after uploading, or click **Revalidate** in the reel’s menu.
+- **AI Title / AI Description buttons are disabled in Studio:** Those buttons unlock once Mux finishes generating the English subtitle track (`video.asset.track.ready`). Wait a moment after uploading, or click **Revalidate** in the video’s menu.
 - **Deploying to production later:** Copy all `.env.local` variables into your hosting provider (such as Vercel) and update four URLs from localhost/ngrok to your live `https://` domain: `NEXT_PUBLIC_APP_URL`, `UPSTASH_WORKFLOW_URL`, your **Clerk** webhook endpoint (and new `CLERK_SIGNING_SECRET`), and your **Mux** Production webhook endpoint (and Production Mux keys).

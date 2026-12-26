@@ -9,13 +9,13 @@ export const StudioView = () => {
             className="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(232,93,42,0.7)]"
             aria-hidden="true"
           />
-          <span>Gate 35 Studio · Editing Bay</span>
+          <span>Creator Studio</span>
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
-          Channel Content
+          Channel content
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Manage your uploaded reels, track Mux encoding and captions, and launch AI helpers
+          Manage your channel content and videos
         </p>
       </div>
       <VideosSection />

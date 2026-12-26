@@ -54,16 +54,16 @@ export const PlaylistThumbnail = ({
           <div className="absolute inset-0 bg-[#0A0908]/75 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <div className="flex items-center gap-x-2 px-3 py-1.5 rounded-sm bg-primary text-primary-foreground text-xs font-semibold">
               <PlayIcon className="size-3.5 fill-current" />
-              <span>Play collection</span>
+              <span>Play all</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Reel count badge */}
+      {/* Video count badge */}
       <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-[2px] bg-[#0A0908]/90 border border-brass/35 text-foreground font-mono text-[11px] font-medium flex items-center gap-x-1.5">
         <ListVideoIcon className="size-3.5 text-brass" />
-        {compactViews} reels
+        {compactViews} videos
       </div>
     </div>
   );

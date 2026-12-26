@@ -8,7 +8,6 @@ import { FlameIcon, HomeIcon, PlaySquareIcon } from "lucide-react";
 import {
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -16,12 +15,12 @@ import {
 
 const items = [
   {
-    title: "Screenings",
+    title: "Home",
     url: "/",
     icon: HomeIcon,
   },
   {
-    title: "Subscribed",
+    title: "Subscriptions",
     url: "/feed/subscribed",
     icon: PlaySquareIcon,
     auth: true,
@@ -40,9 +39,6 @@ export const MainSection = () => {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#968D7F]">
-        Programme
-      </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => {

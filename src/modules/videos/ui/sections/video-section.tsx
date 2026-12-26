@@ -18,7 +18,7 @@ interface VideoSectionProps {
 const VideoSectionError = () => (
   <div className="p-8 bg-card border border-status-error/40 border-t-[3px] border-t-status-error rounded-sm text-center">
     <p className="font-mono text-xs uppercase tracking-[0.12em] text-status-error mb-2">
-      Screening Unavailable
+      Video Unavailable
     </p>
     <p className="text-sm text-muted-foreground">
       Unable to load this video right now. Please refresh and try again.

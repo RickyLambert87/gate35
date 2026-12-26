@@ -72,7 +72,7 @@ export const FormSection = ({ videoId }: FormSectionProps) => {
               Studio Editor Error
             </p>
             <p className="text-sm text-muted-foreground">
-              Unable to load reel details. Please refresh and try again.
+              Unable to load video details. Please refresh and try again.
             </p>
           </div>
         }
@@ -154,7 +154,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
     onSuccess: () => {
       utils.studio.getMany.invalidate();
       utils.studio.getOne.invalidate({ id: videoId });
-      toast.success("Reel details updated");
+      toast.success("Video updated");
     },
     onError: () => {
       toast.error("Something went wrong");
@@ -164,7 +164,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
   const remove = trpc.videos.remove.useMutation({
     onSuccess: () => {
       utils.studio.getMany.invalidate();
-      toast.success("Reel removed");
+      toast.success("Video removed");
       router.push("/studio");
     },
     onError: () => {
@@ -176,7 +176,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
     onSuccess: () => {
       utils.studio.getMany.invalidate();
       utils.studio.getOne.invalidate({ id: videoId });
-      toast.success("Reel revalidated with Mux");
+      toast.success("Video revalidated");
     },
     onError: () => {
       toast.error("Something went wrong");
@@ -253,22 +253,22 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-border">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass mb-1">
-                Gate 35 Studio · Edit Reel
+                Creator Studio
               </p>
               <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
-                Video Details
+                Video details
               </h1>
               <p className="text-sm text-muted-foreground mt-1">
-                Refine titles, programme notes, thumbnails, and visibility
+                Manage your video details
               </p>
             </div>
             <div className="flex items-center gap-x-2">
               <Button type="submit" disabled={update.isPending || !form.formState.isDirty}>
-                Save Changes
+                Save
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="secondary" size="icon" aria-label="More reel actions">
+                  <Button variant="secondary" size="icon" aria-label="More video actions">
                     <MoreVerticalIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -319,7 +319,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                       <Input
                         {...field}
                         className="bg-surface-sunken border-border-strong"
-                        placeholder="Add a title to your reel"
+                        placeholder="Add a title to your video"
                       />
                     </FormControl>
                     <FormMessage />
@@ -335,7 +335,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                     <FormLabel>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-                          Programme Notes
+                          Description
                         </span>
                         <Button
                           size="sm"
@@ -350,7 +350,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                           ) : (
                             <SparklesIcon className="size-3.5" />
                           )}
-                          <span>AI Notes</span>
+                          <span>AI Description</span>
                         </Button>
                       </div>
                     </FormLabel>
@@ -360,7 +360,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                         value={field.value ?? ""}
                         rows={9}
                         className="resize-none bg-surface-sunken border-border-strong"
-                        placeholder="Add programme notes or description to your reel"
+                        placeholder="Add a description to your video"
                       />
                     </FormControl>
                     <FormMessage />
@@ -374,7 +374,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                 render={() => (
                   <FormItem>
                     <FormLabel className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
-                      Thumbnail Frame
+                      Thumbnail
                     </FormLabel>
                     <FormControl>
                       <div className="p-0.5 border border-dashed border-brass/40 bg-surface-sunken rounded-sm relative h-[96px] w-[172px] group">
@@ -398,19 +398,19 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                           <DropdownMenuContent align="start" side="right">
                             <DropdownMenuItem onClick={() => setThumbnailModalOpen(true)}>
                               <ImagePlusIcon className="size-4 mr-1" />
-                              Upload custom frame
+                              Change
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => setThumbnailGenerateModalOpen(true)}
                             >
                               <SparklesIcon className="size-4 mr-1 text-brass" />
-                              AI-generated frame
+                              AI-generated
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => restoreThumbnail.mutate({ id: videoId })}
                             >
                               <RotateCcwIcon className="size-4 mr-1" />
-                              Restore Mux frame
+                              Restore
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -462,7 +462,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                 <div className="p-4 sm:p-5 flex flex-col gap-y-5 border-t border-border">
                   <div className="flex flex-col gap-y-1">
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#968D7F]">
-                      Screening Link
+                      Video link
                     </p>
                     <div className="flex items-center justify-between gap-x-2">
                       <Link prefetch href={`/videos/${video.id}`} className="min-w-0">
@@ -474,7 +474,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                         type="button"
                         variant="secondary"
                         size="icon"
-                        aria-label="Copy screening link"
+                        aria-label="Copy video link"
                         className="shrink-0 size-8"
                         onClick={onCopy}
                         disabled={isCopied}
@@ -490,7 +490,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
 
                   <div className="flex flex-col gap-y-1">
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#968D7F]">
-                      Mux Video Status
+                      Video status
                     </p>
                     <p className="font-mono text-xs text-foreground">
                       {snakeCaseToTitle(video.muxStatus || "preparing")}
@@ -499,7 +499,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
 
                   <div className="flex flex-col gap-y-1">
                     <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#968D7F]">
-                      Subtitles Status
+                      Subtitles
                     </p>
                     <p className="font-mono text-xs text-foreground">
                       {snakeCaseToTitle(video.muxTrackStatus || "no_subtitles")}
