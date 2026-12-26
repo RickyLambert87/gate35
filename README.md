@@ -1,8 +1,12 @@
 # Gate 35
 
+> **Live Interactive Preview:** **[Open Gate 35 → https://rickylambert87.github.io/gate35/](https://rickylambert87.github.io/gate35/)**
+>
+> Explore the Home screening feed, Watch page, Gate 35 Studio, Channel archive, and responsive mobile layout straight in your browser — no login or API keys required.
+
 **Gate 35** is a full-stack independent video-streaming platform and creator editing bay (**Gate 35 Studio**), styled as a warm 35mm cinema screening room.
 
-- **Interactive UI Preview (GitHub Pages):** [https://rickylambert87.github.io/gate35/](https://rickylambert87.github.io/gate35/) *(static preview served from `docs/index.html` — works on mobile and desktop with zero API keys needed)*
+- **Direct Portfolio / Live Preview URL:** https://rickylambert87.github.io/gate35/ *(hosted on GitHub Pages from `docs/index.html`)*
 - **Full-Stack Live App:** Deploy this repository on **Vercel** with the `.env.local` keys below for live Neon PostgreSQL, Clerk auth, Mux streaming, UploadThing uploads, and Upstash workflows.
 
 Built with **Next.js 15**, **React 19**, **tRPC**, **PostgreSQL (Neon + Drizzle ORM)**, **Clerk**, **Mux**, **UploadThing**, **Upstash**, and **OpenAI**.
