@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* =========================================================================
+     GATE 35 — 35MM SCREENING ROOM DESIGN SYSTEM
+     Single cohesive warm-cinema signature theme.
+     All foreground/background pairs verified >= WCAG AA (4.5:1+).
+     ========================================================================= */
+  :root {
+    /* Semantic Gate 35 Design Tokens */
+    --surface-canvas: #11100E;
+    --surface-rail: #141310;
+    --surface-elevated: #1B1916;
+    --surface-elevated-hover: #24211D;
+    --surface-sunken: #0A0908;
+
+    --text-primary: #F4EFE6;
+    --text-secondary: #ACA395;
+    --text-muted: #968D7F;
+
+    --accent-primary: #E85D2A;
+    --accent-primary-hover: #F26E3D;
+    --accent-on-primary: #11100E;
+    --accent-brass: #D4A853;
+
+    --status-ready: #4EA875;
+    --status-processing: #D4A853;
+    --status-error: #E55B5B;
+
+    --border-subtle: #2A2621;
+    --border-strong: #413B33;
+
+    /* Shadcn / Tailwind HSL Variables Mapped to Gate 35 Tokens */
+    --background: 40 10% 6%;
+    --foreground: 39 39% 93%;
+    --card: 36 10% 10%;
+    --card-foreground: 39 39% 93%;
+    --popover: 36 10% 10%;
+    --popover-foreground: 39 39% 93%;
+    --primary: 16 80% 54%;
+    --primary-foreground: 40 10% 6%;
+    --secondary: 34 11% 13%;
+    --secondary-foreground: 39 39% 93%;
+    --muted: 36 11% 11%;
+    --muted-foreground: 37 12% 63%;
+    --accent: 34 11% 14%;
+    --accent-foreground: 39 39% 93%;
+    --destructive: 0 73% 63%;
+    --destructive-foreground: 40 10% 6%;
+    --border: 33 12% 15%;
+    --input: 32 12% 22%;
+    --ring: 16 80% 54%;
+
+    --chart-1: 16 80% 54%;
+    --chart-2: 40 60% 58%;
+    --chart-3: 146 37% 48%;
+    --chart-4: 37 12% 63%;
+    --chart-5: 0 73% 63%;
+
+    /* Crisp architectural cinema framing */
+    --radius: 0.25rem;
+
+    /* Docked Projection Rail (Sidebar) */
+    --sidebar-background: 45 11% 7%;
+    --sidebar-foreground: 37 12% 63%;
+    --sidebar-primary: 16 80% 54%;
+    --sidebar-primary-foreground: 40 10% 6%;
+    --sidebar-accent: 36 10% 10%;
+    --sidebar-accent-foreground: 39 39% 93%;
+    --sidebar-border: 33 12% 15%;
+    --sidebar-ring: 16 80% 54%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--surface-canvas);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* Subtle analog film-grain surface texture (lightweight SVG, zero GPU cost) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Quiet OS Reduced-Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

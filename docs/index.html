@@ -1,0 +1,3442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gate 35 — 35mm Screening Room (Interactive Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       GATE 35 — 35MM SCREENING ROOM DESIGN SYSTEM TOKENS
+       Single signature warm-cinema mood. Portable directly to Next.js/Tailwind.
+       All foreground/background pairs verified >= WCAG AA (4.5:1+).
+       ========================================================================= */
+    :root {
+      /* Surfaces */
+      --surface-canvas: #11100E;
+      --surface-rail: #141310;
+      --surface-elevated: #1B1916;
+      --surface-elevated-hover: #24211D;
+      --surface-sunken: #0A0908;
+      --surface-overlay: rgba(10, 9, 8, 0.78);
+
+      /* Ink & Typography */
+      --text-primary: #F4EFE6;
+      --text-secondary: #ACA395;
+      --text-muted: #968D7F;
+
+      /* Signature Accents */
+      --accent-primary: #E85D2A;
+      --accent-primary-hover: #F26E3D;
+      --accent-on-primary: #11100E;
+      --accent-primary-soft: rgba(232, 93, 42, 0.14);
+
+      --accent-brass: #D4A853;
+      --accent-brass-soft: rgba(212, 168, 83, 0.13);
+      --accent-brass-border: rgba(212, 168, 83, 0.36);
+
+      /* Semantic Statuses (Tally Lights) */
+      --status-ready: #4EA875;
+      --status-ready-soft: rgba(78, 168, 117, 0.14);
+      --status-processing: #D4A853;
+      --status-processing-soft: rgba(212, 168, 83, 0.15);
+      --status-error: #E55B5B;
+      --status-error-soft: rgba(229, 91, 91, 0.14);
+
+      /* Borders & Rules */
+      --border-subtle: #2A2621;
+      --border-strong: #413B33;
+
+      /* Typography Families */
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Geometry & Layout */
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --nav-height: 64px;
+      --rail-width: 236px;
+      --rail-collapsed: 72px;
+      --focus-ring: 0 0 0 2px #11100E, 0 0 0 4px #E85D2A;
+
+      /* Timing */
+      --ease-film: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 150ms;
+      --dur-med: 260ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100%;
+    }
+
+    /* Subtle analog film grain surface texture (pure CSS SVG data URI, zero GPU cost) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       TOP EDITORIAL MASTHEAD
+       ========================================================================= */
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(17, 16, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px 0 12px;
+    }
+
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: background var(--dur-fast) var(--ease-film), color var(--dur-fast) var(--ease-film);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      min-height: 44px;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1;
+    }
+
+    .brand-wordmark-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent-brass);
+      padding: 2px 5px;
+      border: 1px solid var(--accent-brass-border);
+      border-radius: var(--radius-xs);
+      background: var(--accent-brass-soft);
+      transform: translateY(-1px);
+    }
+
+    .brand-studio-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-left: 6px;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+
+    body[data-mode="studio"] .brand-studio-pill {
+      display: inline-flex;
+    }
+
+    /* Editorial Bottom-Ruled Search Slot (anti-pill!) */
+    .search-slot {
+      flex: 1;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-bottom: 2px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      transition: border-color var(--dur-fast) var(--ease-film), background var(--dur-fast) var(--ease-film);
+      min-width: 0;
+    }
+
+    .search-slot:focus-within {
+      border-color: var(--border-strong);
+      border-bottom-color: var(--accent-primary);
+      background: #0F0E0C;
+    }
+
+    .search-slot input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      background: transparent;
+      border: none;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .search-slot input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-slot input:focus-visible {
+      box-shadow: none;
+    }
+
+    .search-clear-btn {
+      width: 36px;
+      height: 42px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .search-submit-btn {
+      height: 42px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-left: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+
+    .search-submit-btn:hover {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-search-toggle {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-xs);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background var(--dur-fast) var(--ease-film), border-color var(--dur-fast) var(--ease-film), color var(--dur-fast) var(--ease-film), transform var(--dur-fast) var(--ease-film);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated-hover);
+      border-color: var(--text-muted);
+    }
+
+    .btn-brass {
+      background: var(--accent-brass-soft);
+      color: var(--accent-brass);
+      border: 1px solid var(--accent-brass-border);
+    }
+
+    .btn-brass:hover {
+      background: rgba(212, 168, 83, 0.22);
+      border-color: var(--accent-brass);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    .avatar-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-xs);
+      padding: 4px;
+    }
+
+    .avatar-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-xs);
+      background: linear-gradient(135deg, #2D2720, #1B1814);
+      border: 1px solid var(--accent-brass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-brass);
+    }
+
+    /* Mobile Search Bar Drawer */
+    .mobile-search-bar {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--surface-rail);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      z-index: 95;
+    }
+
+    .mobile-search-bar.open {
+      display: flex;
+      align-items: center;
+    }
+
+    body.mobile-search-open .app-shell {
+      padding-top: calc(var(--nav-height) + 64px);
+    }
+
+    /* =========================================================================
+       SHELL & LEFT PROJECTION RAIL
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface-overlay);
+      z-index: 110;
+    }
+
+    .rail-backdrop.open {
+      display: block;
+    }
+
+    .projection-rail {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      bottom: 48px; /* Room for prototype bar */
+      width: var(--rail-width);
+      background: var(--surface-rail);
+      border-right: 1px solid var(--border-subtle);
+      overflow-y: auto;
+      padding: 16px 10px 24px;
+      z-index: 90;
+      transition: width var(--dur-med) var(--ease-film), transform var(--dur-med) var(--ease-film);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    body.rail-collapsed .projection-rail {
+      width: var(--rail-collapsed);
+    }
+
+    .rail-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 0;
+    }
+
+    .rail-group + .rail-group {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 6px;
+      padding-top: 12px;
+    }
+
+    .rail-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 4px 12px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    body.rail-collapsed .rail-label,
+    body.rail-collapsed .rail-item-text,
+    body.rail-collapsed .rail-sub-meta {
+      display: none;
+    }
+
+    .rail-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-xs);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      width: 100%;
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+
+    body.rail-collapsed .rail-item {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .rail-item:hover {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .rail-item[aria-current="page"] {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .rail-item[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      bottom: 9px;
+      width: 3px;
+      background: var(--accent-primary);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .rail-item svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+    }
+
+    .rail-item[aria-current="page"] svg {
+      color: var(--accent-primary);
+    }
+
+    .creator-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+
+    .rail-sub-meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Canvas */
+    .main-stage {
+      flex: 1;
+      min-width: 0;
+      margin-left: var(--rail-width);
+      padding: 20px 28px 96px;
+      transition: margin-left var(--dur-med) var(--ease-film);
+    }
+
+    body.rail-collapsed .main-stage {
+      margin-left: var(--rail-collapsed);
+    }
+
+    .stage-container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .screen-panel {
+      display: none;
+    }
+
+    .screen-panel.active {
+      display: block;
+    }
+
+    /* =========================================================================
+       CATEGORY INDEX STRIP (14 REAL SEED CATEGORIES)
+       ========================================================================= */
+    .category-strip-wrap {
+      position: relative;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+    }
+
+    .category-strip-wrap::after {
+      content: "";
+      position: absolute;
+      right: 36px;
+      top: 0;
+      bottom: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, rgba(17, 16, 14, 0) 0%, var(--surface-canvas) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .category-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 10px;
+      padding-right: 42px;
+      flex: 1;
+      min-width: 0;
+      scroll-behavior: smooth;
+    }
+
+    .cat-scroll-btn {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      color: var(--text-secondary);
+      z-index: 3;
+      transition: border-color var(--dur-fast), color var(--dur-fast), background var(--dur-fast);
+    }
+
+    .cat-scroll-btn:hover {
+      border-color: var(--accent-brass-border);
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      position: relative;
+      min-height: 40px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border-radius: var(--radius-xs);
+      border: 1px solid transparent;
+      transition: color var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast);
+    }
+
+    .cat-tab:hover {
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+    }
+
+    .cat-tab[aria-pressed="true"] {
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .cat-tab[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -11px;
+      height: 2px;
+      background: var(--accent-primary);
+    }
+
+    /* =========================================================================
+       HOME SCREEN — FEATURED SCREENING LEAD + ARCHIVE GRID
+       ========================================================================= */
+    .featured-screening {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      margin-bottom: 34px;
+    }
+
+    .featured-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-sunken);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .featured-frame:hover .thumb-art {
+      transform: scale(1.03);
+    }
+
+    .featured-frame:hover .preview-badge {
+      opacity: 1;
+    }
+
+    .featured-copy {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      border-left: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #1D1B17 0%, #171512 100%);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+    }
+
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .eyebrow-cat {
+      padding: 2px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      color: var(--text-secondary);
+      background: rgba(10, 9, 8, 0.45);
+      white-space: nowrap;
+    }
+
+    .tally-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      display: inline-block;
+      box-shadow: 0 0 8px rgba(232, 93, 42, 0.7);
+    }
+
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.3vw, 34px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 10px 0 12px;
+      color: var(--text-primary);
+    }
+
+    .featured-excerpt {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .featured-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .credit-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .creator-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .creator-inline:hover {
+      color: var(--accent-brass);
+    }
+
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .featured-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Cinema Archive Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 22px;
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .thumb-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      transition: border-color var(--dur-med) var(--ease-film);
+      text-align: left;
+      padding: 0;
+    }
+
+    .video-card:hover .thumb-frame,
+    .thumb-frame:focus-visible {
+      border-color: var(--accent-brass-border);
+    }
+
+    .thumb-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 420ms var(--ease-film);
+    }
+
+    .video-card:hover .thumb-art {
+      transform: scale(1.035);
+    }
+
+    /* Corner film-gate framing ticks */
+    .thumb-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(244, 239, 230, 0);
+      pointer-events: none;
+      transition: border-color var(--dur-med) var(--ease-film);
+    }
+
+    .video-card:hover .thumb-frame::after {
+      border-color: rgba(212, 168, 83, 0.28);
+    }
+
+    .duration-stamp {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      background: rgba(10, 9, 8, 0.88);
+      border: 1px solid rgba(244, 239, 230, 0.16);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .preview-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 3px 7px;
+      background: rgba(10, 9, 8, 0.86);
+      border: 1px solid var(--accent-brass-border);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-film);
+    }
+
+    .video-card:hover .preview-badge {
+      opacity: 1;
+    }
+
+    .video-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .video-meta-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .video-title-btn {
+      display: block;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      transition: color var(--dur-fast);
+    }
+
+    .video-title-btn:hover {
+      color: var(--accent-brass);
+    }
+
+    .video-channel-link {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .video-channel-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       WATCH PAGE — SCREENING STAGE + PROGRAMME NOTES + COMMENTS + UP NEXT
+       ========================================================================= */
+    .watch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 368px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .watch-primary {
+      min-width: 0;
+    }
+
+    .player-stage {
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .player-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #070605;
+      overflow: hidden;
+    }
+
+    .player-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 9, 8, 0.94) 55%);
+      padding: 24px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrubber-track {
+      position: relative;
+      height: 5px;
+      background: rgba(244, 239, 230, 0.2);
+      border-radius: 1px;
+      cursor: pointer;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 38%;
+      background: var(--accent-primary);
+      position: relative;
+      transition: width 200ms linear;
+    }
+
+    .scrubber-fill::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -3.5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 2px solid var(--text-primary);
+    }
+
+    .player-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-ctrl-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-xs);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .player-ctrl-btn:hover {
+      background: rgba(244, 239, 230, 0.12);
+    }
+
+    .player-ctrl-btn.cc-active {
+      border: 1px solid var(--accent-brass-border);
+      color: var(--accent-brass);
+    }
+
+    .watch-header {
+      margin-top: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .watch-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2vw, 29px);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+    .watch-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .watch-creator-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .reaction-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
+
+    .reaction-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+
+    .reaction-btn + .reaction-btn {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .reaction-btn:hover {
+      background: var(--surface-elevated-hover);
+      color: var(--text-primary);
+    }
+
+    .reaction-btn[aria-pressed="true"] {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+
+    .programme-notes {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-brass);
+      border-radius: var(--radius-xs);
+    }
+
+    .programme-notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .notes-text {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .notes-extra {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .programme-notes.expanded .notes-extra {
+      display: block;
+    }
+
+    /* Comments */
+    .comments-section {
+      margin-top: 28px;
+    }
+
+    .comment-composer {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+
+    .comment-input-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: border-color var(--dur-fast);
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 1px var(--accent-primary);
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comment-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .comment-copy {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comment-replies {
+      margin-top: 12px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-strong);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-replies.open {
+      display: flex;
+    }
+
+    /* Up Next Rail */
+    .upnext-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--surface-rail);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 16px;
+    }
+
+    .upnext-card {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 12px;
+      text-align: left;
+      padding: 6px;
+      margin: -6px;
+      border-radius: var(--radius-xs);
+      transition: background var(--dur-fast);
+    }
+
+    .upnext-card:hover {
+      background: var(--surface-elevated);
+    }
+
+    .upnext-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .upnext-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================================
+       CREATOR STUDIO — EDITING BAY LEDGER & AI ASSISTANT DESK
+       ========================================================================= */
+    .studio-header-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .studio-tabs {
+      display: inline-flex;
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .studio-tab {
+      min-height: 38px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: var(--radius-xs);
+    }
+
+    .studio-tab[aria-selected="true"] {
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Ledger Table */
+    .ledger-wrap {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ledger-table th {
+      text-align: left;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-rail);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ledger-table th.num,
+    .ledger-table td.num {
+      text-align: right;
+    }
+
+    .ledger-row {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background var(--dur-fast);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row:hover {
+      background: var(--surface-elevated-hover);
+    }
+
+    .ledger-table td {
+      padding: 14px 16px;
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+
+    .ledger-table td.nowrap {
+      white-space: nowrap;
+    }
+
+    .ledger-video-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 280px;
+    }
+
+    .ledger-thumb {
+      position: relative;
+      width: 124px;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 9px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-ready {
+      background: var(--status-ready-soft);
+      color: var(--status-ready);
+      border: 1px solid rgba(78, 168, 117, 0.3);
+    }
+
+    .status-processing {
+      background: var(--status-processing-soft);
+      color: var(--status-processing);
+      border: 1px solid var(--accent-brass-border);
+    }
+
+    .status-error {
+      background: var(--status-error-soft);
+      color: var(--status-error);
+      border: 1px solid rgba(229, 91, 91, 0.35);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Mobile Stacked Ledger Cards */
+    .ledger-mobile-list {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ledger-mobile-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+    }
+
+    /* Studio Video Editor Form */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .editor-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .ai-trigger-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-brass-soft);
+      border: 1px solid var(--accent-brass-border);
+      border-radius: var(--radius-xs);
+      color: var(--accent-brass);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      transition: background var(--dur-fast), border-color var(--dur-fast);
+    }
+
+    .ai-trigger-btn:hover {
+      background: rgba(212, 168, 83, 0.24);
+      border-color: var(--accent-brass);
+    }
+
+    .monitor-card {
+      background: var(--surface-sunken);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .monitor-specs {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--surface-elevated);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .spec-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       CHANNEL & PLAYLISTS SCREEN
+       ========================================================================= */
+    .channel-banner {
+      position: relative;
+      height: 210px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      margin-bottom: 22px;
+      background: var(--surface-sunken);
+    }
+
+    .channel-banner-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      padding: 4px 10px;
+      background: rgba(10, 9, 8, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      max-width: calc(100% - 36px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .channel-id {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .channel-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-xs);
+      background: linear-gradient(140deg, #2D251C, #16130F);
+      border: 1px solid var(--accent-brass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--accent-brass);
+      flex-shrink: 0;
+    }
+
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .playlist-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .playlist-stack {
+      position: relative;
+      padding-top: 10px;
+    }
+
+    .playlist-stack::before,
+    .playlist-stack::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 4px;
+      height: 12px;
+      background: #221F1B;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+      z-index: 1;
+    }
+
+    .playlist-stack::before {
+      left: 20px;
+      right: 20px;
+      top: 0;
+      background: #181613;
+      z-index: 0;
+    }
+
+    .playlist-cover {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .playlist-count-ribbon {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 34%;
+      background: rgba(10, 9, 8, 0.84);
+      border-left: 1px solid rgba(212, 168, 83, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       REAL UI STATES — LOADING, EMPTY, ERROR
+       ========================================================================= */
+    .state-view {
+      display: none;
+    }
+
+    body[data-state="active"] .state-active { display: block; }
+    body[data-state="loading"] .state-loading { display: block; }
+    body[data-state="empty"] .state-empty { display: block; }
+    body[data-state="error"] .state-error { display: block; }
+
+    .skeleton {
+      background: linear-gradient(90deg, #1B1916 25%, #26231E 50%, #1B1916 75%);
+      background-size: 200% 100%;
+      animation: cinema-shimmer 1.6s infinite linear;
+      border-radius: var(--radius-xs);
+    }
+
+    @keyframes cinema-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-card {
+      max-width: 520px;
+      margin: 48px auto;
+      padding: 36px 28px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .state-card.error-card {
+      border-color: rgba(229, 91, 91, 0.4);
+      border-top: 3px solid var(--status-error);
+    }
+
+    .state-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .state-card p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin: 0 0 6px;
+      max-width: 400px;
+    }
+
+    /* =========================================================================
+       UPLOAD MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--surface-overlay);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--accent-primary);
+      border-radius: var(--radius-xs);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .dropzone {
+      border: 1px dashed var(--accent-brass-border);
+      background: var(--surface-sunken);
+      border-radius: var(--radius-xs);
+      padding: 34px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       DISCREET PROTOTYPE INSPECTOR BAR (FOR STEP 2/3 REVIEW ONLY)
+       ========================================================================= */
+    .proto-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: 48px;
+      background: #0B0A09;
+      border-top: 1px solid var(--accent-brass-border);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 16px;
+      flex-wrap: wrap;
+    }
+
+    .proto-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .proto-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-brass);
+      margin-right: 4px;
+    }
+
+    .proto-pill {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+    }
+
+    .proto-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .proto-pill[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border-color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 66px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent-brass-border);
+      border-left: 3px solid var(--accent-primary);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-xs);
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 250;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--dur-fast), transform var(--dur-fast);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET -> 390PX MOBILE, ZERO OVERFLOW)
+       ========================================================================= */
+    @media (max-width: 1180px) {
+      .watch-layout {
+        grid-template-columns: 1fr;
+      }
+      .featured-screening {
+        grid-template-columns: 1fr;
+      }
+      .featured-copy {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .video-grid,
+      .playlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .projection-rail {
+        transform: translateX(-100%);
+        width: 260px !important;
+        z-index: 120;
+        bottom: 0;
+      }
+      .projection-rail.mobile-open {
+        transform: translateX(0);
+      }
+      body.rail-collapsed .rail-label,
+      body.rail-collapsed .rail-item-text,
+      body.rail-collapsed .rail-sub-meta {
+        display: initial;
+      }
+      body.rail-collapsed .rail-item {
+        justify-content: flex-start;
+        padding: 0 12px;
+      }
+      .main-stage,
+      body.rail-collapsed .main-stage {
+        margin-left: 0;
+        padding: 16px 16px 118px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .masthead {
+        padding: 0 10px 0 6px;
+        gap: 6px;
+      }
+      .search-slot.desktop-search {
+        display: none;
+      }
+      .mobile-search-toggle {
+        display: inline-flex;
+      }
+      .brand-wordmark-name {
+        font-size: 18px;
+      }
+      .brand-studio-pill {
+        display: none !important;
+      }
+      .studio-switch-label {
+        display: none;
+      }
+      .btn-studio-switch {
+        padding: 0 10px;
+      }
+      .video-grid,
+      .playlist-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .featured-copy {
+        padding: 18px 16px;
+      }
+      .ledger-wrap {
+        display: none;
+      }
+      .ledger-mobile-list {
+        display: flex;
+      }
+      .channel-banner {
+        height: 132px;
+      }
+      .channel-avatar-lg {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+      }
+      .proto-bar {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .proto-tag {
+        display: none;
+      }
+      .proto-pill {
+        font-size: 10.5px;
+        padding: 0 8px;
+      }
+    }
+
+    /* Quiet OS Reduced-Motion Compliance (No UI toggle needed) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-mode="viewer" data-state="active">
+
+  <!-- =======================================================================
+       TOP EDITORIAL MASTHEAD
+       ======================================================================= -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <button type="button" class="icon-btn" id="railToggleBtn" aria-label="Toggle navigation rail">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="17" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <a href="#home" class="brand-link" data-screen-link="home" aria-label="Gate 35 Home">
+        <!-- BESPOKE CUSTOM INLINE SVG MARK: 35mm Projector Film Gate & Tally Aperture -->
+        <svg width="34" height="26" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="26" rx="2" fill="#1B1916" stroke="#413B33" stroke-width="1.4" />
+          <!-- Sprocket notches left & right -->
+          <rect x="3.5" y="5" width="2.2" height="3.2" fill="#ACA395" />
+          <rect x="3.5" y="12.4" width="2.2" height="3.2" fill="#ACA395" />
+          <rect x="3.5" y="19.8" width="2.2" height="3.2" fill="#ACA395" />
+          <rect x="30.3" y="5" width="2.2" height="3.2" fill="#ACA395" />
+          <rect x="30.3" y="12.4" width="2.2" height="3.2" fill="#ACA395" />
+          <rect x="30.3" y="19.8" width="2.2" height="3.2" fill="#ACA395" />
+          <!-- Inner illuminated projection gate -->
+          <rect x="8.5" y="5" width="19" height="18" rx="1" fill="#0A0908" stroke="#F4EFE6" stroke-width="1.2" />
+          <!-- Brass gate corner ticks -->
+          <path d="M11 8.5V7.5H12.5M25 8.5V7.5H23.5M11 19.5V20.5H12.5M25 19.5V20.5H23.5" stroke="#D4A853" stroke-width="1.2" />
+          <!-- Glowing 35mm vermilion projection aperture dot -->
+          <circle cx="18" cy="14" r="3.2" fill="#E85D2A" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark-name">Gate</span>
+          <span class="brand-wordmark-num">35</span>
+        </span>
+        <span class="brand-studio-pill">Studio</span>
+      </a>
+    </div>
+
+    <form class="search-slot desktop-search" id="desktopSearchForm" role="search">
+      <label for="desktopSearchInput" class="sr-only">Search films and channels</label>
+      <input id="desktopSearchInput" type="search" placeholder="Search screenings, filmmakers, or topics..." autocomplete="off" />
+      <button type="button" class="search-clear-btn" id="desktopSearchClear" aria-label="Clear search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <button type="submit" class="search-submit-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Find</span>
+      </button>
+    </form>
+
+    <div class="masthead-right">
+      <button type="button" class="icon-btn mobile-search-toggle" id="mobileSearchToggle" aria-label="Open search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+
+      <button type="button" class="btn btn-brass btn-studio-switch" id="studioNavBtn" aria-label="Open Gate 35 Studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/></svg>
+        <span class="studio-switch-label" id="studioNavLabel">Studio</span>
+      </button>
+
+      <button type="button" class="avatar-btn" data-screen-link="channel" aria-label="Open your channel">
+        <span class="avatar-chip">RK</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Search Drawer -->
+  <div class="mobile-search-bar" id="mobileSearchBar">
+    <form class="search-slot" id="mobileSearchForm" role="search">
+      <label for="mobileSearchInput" class="sr-only">Search films and channels</label>
+      <input id="mobileSearchInput" type="search" placeholder="Search Gate 35..." autocomplete="off" />
+      <button type="submit" class="search-submit-btn">Find</button>
+    </form>
+  </div>
+
+  <!-- =======================================================================
+       APP SHELL & LEFT PROJECTION RAIL
+       ======================================================================= -->
+  <div class="rail-backdrop" id="railBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="projection-rail" id="projectionRail" aria-label="Primary navigation">
+      <div class="rail-group">
+        <span class="rail-label">Programme</span>
+        <button type="button" class="rail-item" data-screen-link="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="rail-item-text">Screenings</span>
+        </button>
+        <button type="button" class="rail-item" data-screen-link="watch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="1"/><path d="m10 8.5 5 2.5-5 2.5zM8 21h8"/></svg>
+          <span class="rail-item-text">Now Playing</span>
+        </button>
+        <button type="button" class="rail-item" data-feed-filter="trending">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c1.5 3.2 5 5.2 5 9.5A5 5 0 0 1 7 12.5c0-1.6.7-3.1 1.7-4.3.2 1.6 1.3 2.5 2.3 2.5C10.5 8.2 11 5.5 12 3z"/></svg>
+          <span class="rail-item-text">Trending</span>
+        </button>
+      </div>
+
+      <div class="rail-group">
+        <span class="rail-label">Archive</span>
+        <button type="button" class="rail-item" data-screen-link="channel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m18 15 3 2-3 2z"/></svg>
+          <span class="rail-item-text">Channel &amp; Playlists</span>
+        </button>
+        <button type="button" class="rail-item" data-screen-link="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="rail-item-text">Gate 35 Studio</span>
+        </button>
+      </div>
+
+      <div class="rail-group">
+        <span class="rail-label">Subscribed Reels</span>
+        <button type="button" class="rail-item" data-screen-link="channel">
+          <span class="creator-dot" style="background:#2A2018;color:#E85D2A;">NL</span>
+          <span class="rail-item-text">Northlight Labs</span>
+          <span class="rail-sub-meta">NEW</span>
+        </button>
+        <button type="button" class="rail-item" data-screen-link="channel">
+          <span class="creator-dot" style="background:#1F2520;color:#4EA875;">SM</span>
+          <span class="rail-item-text">Soraia Moving</span>
+        </button>
+        <button type="button" class="rail-item" data-screen-link="channel">
+          <span class="creator-dot" style="background:#262119;color:#D4A853;">AK</span>
+          <span class="rail-item-text">Alder &amp; Kiln</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN STAGE
+         ===================================================================== -->
+    <main class="main-stage" id="mainStage">
+      <div class="stage-container">
+
+        <!-- =================================================================
+             STATE 1: ACTIVE CONTENT (4 REAL SCREENS)
+             ================================================================= -->
+        <div class="state-view state-active">
+
+          <!-- SCREEN 1: HOME / SCREENING FEED -->
+          <section class="screen-panel active" id="screen-home" aria-label="Home Screenings">
+            <div class="category-strip-wrap">
+              <div class="category-strip" id="categoryStrip" role="toolbar" aria-label="Video categories"></div>
+              <button type="button" class="cat-scroll-btn" id="catScrollNextBtn" aria-label="Scroll categories right">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <!-- Featured Asymmetric Screening Lead -->
+            <article class="featured-screening" id="featuredLead">
+              <div class="featured-frame" id="featuredWatchTrigger" role="button" tabindex="0" aria-label="Watch featured screening: Rain Over Shinjuku">
+                <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="fsky" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1E1814"/>
+                      <stop offset="55%" stop-color="#2B1D14"/>
+                      <stop offset="100%" stop-color="#0E0C0A"/>
+                    </linearGradient>
+                    <radialGradient id="fglow" cx="68%" cy="42%" r="48%">
+                      <stop offset="0%" stop-color="#E85D2A" stop-opacity="0.58"/>
+                      <stop offset="45%" stop-color="#D4A853" stop-opacity="0.22"/>
+                      <stop offset="100%" stop-color="#0E0C0A" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#fsky)"/>
+                  <rect width="640" height="360" fill="url(#fglow)"/>
+                  <!-- Architectural rain-slicked city silhouettes -->
+                  <rect x="42" y="112" width="76" height="248" fill="#14110E"/>
+                  <rect x="134" y="68" width="94" height="292" fill="#181411"/>
+                  <rect x="248" y="138" width="112" height="222" fill="#12100D"/>
+                  <rect x="382" y="54" width="108" height="306" fill="#171310"/>
+                  <rect x="510" y="96" width="90" height="264" fill="#13100E"/>
+                  <!-- Warm cinema window lights -->
+                  <g fill="#D4A853" opacity="0.72">
+                    <rect x="152" y="96" width="18" height="8"/><rect x="182" y="96" width="28" height="8"/>
+                    <rect x="152" y="118" width="44" height="8"/><rect x="404" y="88" width="32" height="10"/>
+                    <rect x="448" y="88" width="22" height="10"/><rect x="404" y="114" width="66" height="9"/>
+                    <rect x="530" y="128" width="42" height="8"/>
+                  </g>
+                  <!-- Vermilion cinema marquee reflection -->
+                  <rect x="266" y="176" width="76" height="22" fill="#E85D2A" opacity="0.9"/>
+                  <ellipse cx="304" cy="316" rx="140" ry="18" fill="#E85D2A" opacity="0.22"/>
+                  <!-- Letterbox 35mm guide lines (top-right & bottom-left so preview/duration badges stay crisp) -->
+                  <line x1="616" y1="24" x2="576" y2="24" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
+                  <line x1="616" y1="24" x2="616" y2="54" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
+                  <line x1="24" y1="336" x2="64" y2="336" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
+                  <line x1="24" y1="336" x2="24" y2="306" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/>
+                </svg>
+                <span class="preview-badge">Previewing 35mm Reel</span>
+                <span class="duration-stamp">18:42</span>
+              </div>
+
+              <div class="featured-copy">
+                <div>
+                  <div class="eyebrow-row">
+                    <span class="eyebrow-chip">
+                      <span class="tally-dot" aria-hidden="true"></span>
+                      <span>Featured Screening</span>
+                    </span>
+                    <span class="eyebrow-cat">Film and animation</span>
+                  </div>
+                  <h1 class="featured-title">Rain Over Shinjuku: Shooting Night Neon on Expired 500T</h1>
+                  <p class="featured-excerpt">
+                    A quiet technical essay on metering sodium-vapour streets at midnight, hand-processing motion-picture stock, and preserving warm shadow detail in digital colour grading.
+                  </p>
+                </div>
+
+                <div class="featured-footer">
+                  <div class="credit-line">
+                    <button type="button" class="creator-inline" data-screen-link="channel">
+                      <span class="creator-dot" style="background:#2A2018;color:#E85D2A;">NL</span>
+                      <span>Northlight Labs</span>
+                    </button>
+                    <span class="mono-meta">42.8K views · 2 days ago</span>
+                  </div>
+                  <div class="featured-actions">
+                    <button type="button" class="btn btn-primary" data-watch-id="v1">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5 19.5 12 6 19.5z"/></svg>
+                      <span>Watch Screening</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="saveFeaturedBtn">
+                      <span>Save to Playlist</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="section-header">
+              <h2 class="section-title" id="feedHeading">Latest Screenings</h2>
+              <span class="section-count" id="feedCountLabel">6 reels in archive</span>
+            </div>
+
+            <div class="video-grid" id="videoGrid"></div>
+          </section>
+
+          <!-- SCREEN 2: WATCH PAGE -->
+          <section class="screen-panel" id="screen-watch" aria-label="Watch Video">
+            <div class="watch-layout">
+              <div class="watch-primary">
+                <div class="player-stage">
+                  <div class="player-viewport" id="playerViewport">
+                    <svg class="thumb-art" id="watchPlayerArt" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <div class="player-controls">
+                      <div class="scrubber-track" id="scrubberTrack" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" tabindex="0">
+                        <div class="scrubber-fill" id="scrubberFill"></div>
+                      </div>
+                      <div class="player-bar-row">
+                        <div class="player-bar-group">
+                          <button type="button" class="player-ctrl-btn" id="playPauseBtn" aria-label="Play or pause">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" id="playPauseIcon"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                          </button>
+                          <span class="mono-meta" style="color:var(--text-primary);" id="playerTimecode">07:12 / 18:42</span>
+                        </div>
+                        <div class="player-bar-group">
+                          <button type="button" class="player-ctrl-btn cc-active" id="ccToggleBtn" aria-pressed="true">CC EN</button>
+                          <span class="mono-meta">MUX 4K</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="watch-header">
+                  <h1 class="watch-title" id="watchTitle">Rain Over Shinjuku: Shooting Night Neon on Expired 500T</h1>
+                  <div class="watch-actions-bar">
+                    <div class="watch-creator-block">
+                      <button type="button" class="creator-inline" data-screen-link="channel">
+                        <span class="creator-dot" style="width:40px;height:40px;font-size:13px;background:#2A2018;color:#E85D2A;" id="watchAvatar">NL</span>
+                        <span style="text-align:left;">
+                          <span style="display:block;font-size:15px;" id="watchCreator">Northlight Labs</span>
+                          <span class="mono-meta" id="watchSubs">18.4K subscribers</span>
+                        </span>
+                      </button>
+                      <button type="button" class="btn btn-primary btn-sm" id="subscribeBtn" aria-pressed="false">Subscribe</button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                      <div class="reaction-group">
+                        <button type="button" class="reaction-btn" id="likeBtn" aria-pressed="false">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                          <span id="likeCount">2,418</span>
+                        </button>
+                        <button type="button" class="reaction-btn" id="dislikeBtn" aria-pressed="false" aria-label="Dislike video">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+                        </button>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm" id="watchSaveBtn">+ Playlist</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Programme Notes (Description) -->
+                <div class="programme-notes" id="programmeNotes">
+                  <div class="programme-notes-head">
+                    <span class="mono-meta" style="color:var(--text-primary);" id="watchStats">42,819 views · 24 Dec 2026 · Film and animation</span>
+                    <button type="button" class="mono-meta" style="color:var(--accent-brass);min-height:32px;" id="toggleNotesBtn">Expand notes ↓</button>
+                  </div>
+                  <p class="notes-text" id="watchDescShort">
+                    Shot across four rainy evenings in Shinjuku on 2019-expired Vision3 500T motion picture stock, rated at ISO 800 and scanned on a 4K pin-registered gate.
+                  </p>
+                  <p class="notes-text notes-extra">
+                    Chapters: 00:00 Metering wet tarmac · 04:15 Tungsten balance under LED signage · 10:28 Remjet wash notes · 14:50 Final DaVinci print film LUT comparison. Auto-generated English captions powered by Mux.
+                  </p>
+                </div>
+
+                <!-- Comments -->
+                <div class="comments-section">
+                  <div class="section-header">
+                    <h2 class="section-title" style="font-size:19px;">Screening Discussion</h2>
+                    <span class="section-count" id="commentCountLabel">2 comments</span>
+                  </div>
+
+                  <form class="comment-composer" id="commentForm">
+                    <span class="avatar-chip">RK</span>
+                    <div class="comment-input-wrap">
+                      <label for="commentInput" class="sr-only">Add a comment</label>
+                      <textarea id="commentInput" class="field-textarea" rows="2" placeholder="Add a note to the screening discussion..."></textarea>
+                      <div style="display:flex;justify-content:flex-end;">
+                        <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="comment-list" id="commentList">
+                    <div class="comment-item">
+                      <span class="creator-dot" style="width:34px;height:34px;background:#1F2520;color:#4EA875;">SM</span>
+                      <div class="comment-body">
+                        <div class="comment-meta">
+                          <span class="comment-author">Soraia Moving</span>
+                          <span class="mono-meta">6 hours ago</span>
+                        </div>
+                        <p class="comment-copy">That halation glow around the awning lights at 11:04 is why nothing quite replaces tungsten stock in heavy rain. Superb grading restraint.</p>
+                        <div class="comment-actions">
+                          <button type="button" class="mono-meta" style="min-height:32px;color:var(--text-secondary);" data-toggle-replies="r1">▾ 1 reply</button>
+                        </div>
+                        <div class="comment-replies open" id="r1">
+                          <div style="display:flex;gap:10px;">
+                            <span class="creator-dot" style="width:28px;height:28px;background:#2A2018;color:#E85D2A;">NL</span>
+                            <div>
+                              <div class="comment-meta">
+                                <span class="comment-author">Northlight Labs</span>
+                                <span class="mono-meta" style="color:var(--accent-brass);">Creator · 4 hours ago</span>
+                              </div>
+                              <p class="comment-copy" style="margin:0;">Appreciate that! Pulling the highlights down by half a stop in the scan kept the crimson intact.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="comment-item">
+                      <span class="creator-dot" style="width:34px;height:34px;background:#262119;color:#D4A853;">AK</span>
+                      <div class="comment-body">
+                        <div class="comment-meta">
+                          <span class="comment-author">Alder &amp; Kiln</span>
+                          <span class="mono-meta">1 day ago</span>
+                        </div>
+                        <p class="comment-copy">The English captions synced cleanly even over the street ambience — really helpful during the metering breakdown.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Up Next Sidebar -->
+              <aside class="upnext-rail" aria-label="Up next screenings">
+                <div class="eyebrow-row" style="margin-bottom:4px;">
+                  <span>Up Next in Queue</span>
+                </div>
+                <div id="upNextList" style="display:flex;flex-direction:column;gap:14px;"></div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- SCREEN 3: GATE 35 STUDIO -->
+          <section class="screen-panel" id="screen-studio" aria-label="Gate 35 Creator Studio">
+            <div class="studio-header-bar">
+              <div>
+                <div class="eyebrow-row" style="margin-bottom:6px;">
+                  <span class="tally-dot" aria-hidden="true"></span>
+                  <span>Gate 35 Studio · Editing Bay</span>
+                </div>
+                <h1 class="section-title" style="font-size:28px;">Channel Content</h1>
+                <p style="margin:4px 0 0;color:var(--text-secondary);font-size:14px;">
+                  Upload reels via Mux, monitor encoding and English captions, and run AI studio helpers.
+                </p>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div class="studio-tabs" role="tablist">
+                  <button type="button" class="studio-tab" role="tab" id="tabLedger" aria-selected="true">Content Ledger</button>
+                  <button type="button" class="studio-tab" role="tab" id="tabEditor" aria-selected="false">Edit Video &amp; AI Desk</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="openUploadModalBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Upload Reel</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Studio Subview A: Ledger Table + Mobile Cards -->
+            <div id="studioLedgerPane">
+              <div class="ledger-wrap">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Reel</th>
+                      <th>Visibility</th>
+                      <th>Mux Status</th>
+                      <th>Date</th>
+                      <th class="num">Views</th>
+                      <th class="num">Comments</th>
+                      <th class="num">Likes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studioLedgerBody"></tbody>
+                </table>
+              </div>
+              <div class="ledger-mobile-list" id="studioMobileList"></div>
+            </div>
+
+            <!-- Studio Subview B: Edit Video & AI Assistant Desk -->
+            <div id="studioEditorPane" style="display:none;">
+              <div class="editor-grid">
+                <form class="editor-panel" id="studioEditForm">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                    <div>
+                      <h2 class="section-title" style="font-size:20px;">Video Details</h2>
+                      <span class="mono-meta">Editing reel · Auto-captions linked</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="studioTitleInput" class="field-label">Title</label>
+                      <button type="button" class="ai-trigger-btn" id="aiTitleBtn">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                        <span>AI Title from Transcript</span>
+                      </button>
+                    </div>
+                    <input id="studioTitleInput" class="field-input" value="Rain Over Shinjuku: Shooting Night Neon on Expired 500T" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="studioDescInput" class="field-label">Description</label>
+                      <button type="button" class="ai-trigger-btn" id="aiDescBtn">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                        <span>AI Programme Notes</span>
+                      </button>
+                    </div>
+                    <textarea id="studioDescInput" class="field-textarea" rows="5">Shot across four rainy evenings in Shinjuku on 2019-expired Vision3 500T motion picture stock, rated at ISO 800 and scanned on a 4K pin-registered gate.</textarea>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <span class="field-label">Thumbnail Frame</span>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="ai-trigger-btn" id="aiThumbBtn">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                          <span>AI Thumbnail</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="uploadThumbBtn">Upload Frame</button>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                      <div style="width:176px;aspect-ratio:16/9;border:1px solid var(--border-strong);border-radius:var(--radius-xs);overflow:hidden;" id="studioThumbPreview"></div>
+                      <p class="mono-meta" style="margin:0;max-width:260px;line-height:1.6;">
+                        Stored on UploadThing. Restore the original Mux frame anytime if needed.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="studioCategorySelect" class="field-label">Category</label>
+                    <select id="studioCategorySelect" class="field-select">
+                      <option selected>Film and animation</option>
+                      <option>Education</option>
+                      <option>Music</option>
+                      <option>Science and technology</option>
+                      <option>Travel and events</option>
+                    </select>
+                  </div>
+                </form>
+
+                <div style="display:flex;flex-direction:column;gap:18px;">
+                  <div class="monitor-card">
+                    <div style="aspect-ratio:16/9;background:#070605;position:relative;" id="studioMonitorArt"></div>
+                    <div class="monitor-specs">
+                      <div class="spec-row">
+                        <span class="spec-label">Screening Link</span>
+                        <div class="spec-value-row">
+                          <span class="mono-meta" style="color:var(--accent-brass);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://gate35.app/videos/v1</span>
+                          <button type="button" class="btn btn-secondary btn-sm" id="copyLinkBtn">Copy</button>
+                        </div>
+                      </div>
+                      <div class="spec-row">
+                        <span class="spec-label">Mux Video Status</span>
+                        <span class="status-badge status-ready" style="width:fit-content;"><span class="status-dot"></span>Ready</span>
+                      </div>
+                      <div class="spec-row">
+                        <span class="spec-label">English Subtitles</span>
+                        <span class="status-badge status-ready" style="width:fit-content;"><span class="status-dot"></span>Track Ready</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="editor-panel" style="padding:18px;">
+                    <div class="field-group">
+                      <label for="studioVisibilitySelect" class="field-label">Visibility</label>
+                      <select id="studioVisibilitySelect" class="field-select">
+                        <option value="public" selected>Public — Visible in screenings</option>
+                        <option value="private">Private — Only visible in Studio</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 4: CHANNEL & PLAYLISTS -->
+          <section class="screen-panel" id="screen-channel" aria-label="Channel and Playlists">
+            <div class="channel-banner">
+              <svg width="100%" height="100%" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="0.6">
+                    <stop offset="0%" stop-color="#191512"/>
+                    <stop offset="50%" stop-color="#2D1D14"/>
+                    <stop offset="100%" stop-color="#12100E"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1200" height="220" fill="url(#cbg)"/>
+                <circle cx="880" cy="110" r="180" fill="#E85D2A" opacity="0.18"/>
+                <circle cx="320" cy="180" r="160" fill="#D4A853" opacity="0.12"/>
+                <g stroke="#D4A853" stroke-opacity="0.18" stroke-width="1">
+                  <line x1="0" y1="40" x2="1200" y2="40"/>
+                  <line x1="0" y1="180" x2="1200" y2="180"/>
+                  <line x1="200" y1="0" x2="200" y2="220"/>
+                  <line x1="1000" y1="0" x2="1000" y2="220"/>
+                </g>
+              </svg>
+              <span class="channel-banner-caption">35mm Archive · London / Tokyo</span>
+            </div>
+
+            <div class="channel-header">
+              <div class="channel-id">
+                <div class="channel-avatar-lg">NL</div>
+                <div>
+                  <h1 class="section-title" style="font-size:28px;">Northlight Labs</h1>
+                  <p class="mono-meta" style="margin:4px 0 0;">18.4K subscribers · 14 reels · Curated analogue &amp; documentary cinema</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="channelSubBtn">Subscribed</button>
+                <button type="button" class="btn btn-secondary" data-screen-link="studio">Open Studio</button>
+              </div>
+            </div>
+
+            <div class="section-header">
+              <h2 class="section-title">Curated Playlists</h2>
+              <span class="section-count">3 collections</span>
+            </div>
+            <div class="playlist-grid" id="playlistGrid"></div>
+          </section>
+
+        </div>
+
+        <!-- =================================================================
+             STATE 2: LOADING SKELETONS (WARM OBSIDIAN SHIMMER)
+             ================================================================= -->
+        <div class="state-view state-loading" aria-busy="true" aria-label="Loading screenings">
+          <div style="display:flex;gap:10px;margin-bottom:24px;overflow:hidden;">
+            <div class="skeleton" style="width:74px;height:36px;"></div>
+            <div class="skeleton" style="width:128px;height:36px;"></div>
+            <div class="skeleton" style="width:92px;height:36px;"></div>
+            <div class="skeleton" style="width:146px;height:36px;"></div>
+            <div class="skeleton" style="width:110px;height:36px;"></div>
+          </div>
+
+          <div class="featured-screening" style="margin-bottom:32px;">
+            <div class="skeleton" style="aspect-ratio:16/9;"></div>
+            <div class="featured-copy">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="skeleton" style="width:45%;height:14px;"></div>
+                <div class="skeleton" style="width:92%;height:30px;"></div>
+                <div class="skeleton" style="width:75%;height:30px;"></div>
+                <div class="skeleton" style="width:100%;height:16px;"></div>
+                <div class="skeleton" style="width:84%;height:16px;"></div>
+              </div>
+              <div style="display:flex;gap:12px;">
+                <div class="skeleton" style="width:152px;height:44px;"></div>
+                <div class="skeleton" style="width:130px;height:44px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div class="skeleton" style="height:18px;width:85%;"></div><div class="skeleton" style="height:13px;width:55%;"></div></div>
+            <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div class="skeleton" style="height:18px;width:78%;"></div><div class="skeleton" style="height:13px;width:48%;"></div></div>
+            <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div class="skeleton" style="height:18px;width:90%;"></div><div class="skeleton" style="height:13px;width:60%;"></div></div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             STATE 3: EMPTY ARCHIVE STATE
+             ================================================================= -->
+        <div class="state-view state-empty">
+          <div class="state-card">
+            <svg width="64" height="48" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="44" rx="2" fill="#0A0908" stroke="#413B33" stroke-width="1.5"/>
+              <rect x="14" y="9" width="36" height="30" rx="1" stroke="#D4A853" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+              <circle cx="32" cy="24" r="5" stroke="#ACA395" stroke-width="1.5"/>
+              <line x1="24" y1="32" x2="40" y2="16" stroke="#E85D2A" stroke-width="1.5"/>
+            </svg>
+            <span class="mono-meta" style="color:var(--accent-brass);letter-spacing:0.12em;text-transform:uppercase;">Archive Empty</span>
+            <h2>No reels on this programme yet</h2>
+            <p>Nothing matches this filter right now. Upload your first screening in Gate 35 Studio or browse all categories.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn btn-primary" data-set-state="active">Show All Screenings</button>
+              <button type="button" class="btn btn-secondary" id="emptyUploadBtn">Open Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             STATE 4: ERROR / RETRY STATE
+             ================================================================= -->
+        <div class="state-view state-error" role="alert">
+          <div class="state-card error-card">
+            <svg width="56" height="44" viewBox="0 0 56 44" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="52" height="40" rx="2" fill="#0A0908" stroke="#E55B5B" stroke-opacity="0.6" stroke-width="1.5"/>
+              <path d="M28 13v11" stroke="#E55B5B" stroke-width="2.2" stroke-linecap="square"/>
+              <circle cx="28" cy="30" r="1.8" fill="#E55B5B"/>
+            </svg>
+            <span class="mono-meta" style="color:var(--status-error);letter-spacing:0.12em;text-transform:uppercase;">Projection Interrupted</span>
+            <h2>Unable to load this screening feed</h2>
+            <p>The server did not respond in time (database or Mux webhook timeout). Your saved work is safe — try reloading the reel list.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn btn-primary" data-set-state="active">Retry Connection</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       STUDIO UPLOAD MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="mono-meta" style="color:var(--accent-brass);text-transform:uppercase;letter-spacing:0.1em;">Mux Ingest</span>
+          <h2 id="uploadModalTitle" class="section-title" style="font-size:21px;margin-top:2px;">Upload a New Reel</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeUploadModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="dropzone">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <strong style="font-size:15px;">Drop your video file into the gate</strong>
+        <span class="mono-meta">MP4, MOV or WebM · Encoded privately until you publish</span>
+        <button type="button" class="btn btn-primary btn-sm" id="simulateUploadBtn" style="margin-top:6px;">Select File (Simulate Upload)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       PROTOTYPE INSPECTOR BAR (STEP 2/3 REVIEW ONLY — NOT PART OF FINAL APP)
+       ======================================================================= -->
+  <div class="proto-bar" role="region" aria-label="Prototype screen and state switcher">
+    <div class="proto-group">
+      <span class="proto-tag">Screens</span>
+      <button type="button" class="proto-pill" data-proto-screen="home" aria-pressed="true">Home</button>
+      <button type="button" class="proto-pill" data-proto-screen="watch" aria-pressed="false">Watch</button>
+      <button type="button" class="proto-pill" data-proto-screen="studio" aria-pressed="false">Studio</button>
+      <button type="button" class="proto-pill" data-proto-screen="channel" aria-pressed="false">Channel</button>
+    </div>
+    <div class="proto-group">
+      <span class="proto-tag">UI State</span>
+      <button type="button" class="proto-pill" data-set-state="active" aria-pressed="true">Active</button>
+      <button type="button" class="proto-pill" data-set-state="loading" aria-pressed="false">Loading</button>
+      <button type="button" class="proto-pill" data-set-state="empty" aria-pressed="false">Empty</button>
+      <button type="button" class="proto-pill" data-set-state="error" aria-pressed="false">Error</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        "All",
+        "Film and animation",
+        "Music",
+        "Science and technology",
+        "Education",
+        "Travel and events",
+        "How-to and style",
+        "Gaming",
+        "Entertainment",
+        "Cars and vehicles",
+        "Comedy",
+        "News and politics",
+        "People and blogs",
+        "Pets and animals",
+        "Sports"
+      ];
+
+      function makeSceneSVG(theme) {
+        const scenes = {
+          shinjuku: `<defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1814"/><stop offset="100%" stop-color="#0E0C0A"/></linearGradient><radialGradient id="s1g" cx="68%" cy="42%" r="48%"><stop offset="0%" stop-color="#E85D2A" stop-opacity="0.6"/><stop offset="100%" stop-color="#0E0C0A" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" fill="url(#s1)"/><rect width="640" height="360" fill="url(#s1g)"/><rect x="52" y="100" width="84" height="260" fill="#15120F"/><rect x="156" y="64" width="110" height="296" fill="#1A1612"/><rect x="286" y="128" width="120" height="232" fill="#13110E"/><rect x="424" y="52" width="122" height="308" fill="#181410"/><rect x="304" y="170" width="84" height="22" fill="#E85D2A"/><rect x="178" y="96" width="54" height="9" fill="#D4A853" opacity="0.78"/><rect x="448" y="94" width="66" height="10" fill="#D4A853" opacity="0.72"/>`,
+          synth: `<defs><linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B1915"/><stop offset="100%" stop-color="#0D0C0A"/></linearGradient></defs><rect width="640" height="360" fill="url(#s2)"/><rect x="70" y="66" width="500" height="228" rx="4" fill="#141210" stroke="#3E3830" stroke-width="2"/><circle cx="160" cy="148" r="34" fill="#1E1B17" stroke="#D4A853" stroke-width="2"/><line x1="160" y1="148" x2="180" y2="128" stroke="#E85D2A" stroke-width="3"/><circle cx="268" cy="148" r="34" fill="#1E1B17" stroke="#ACA395" stroke-width="2"/><line x1="268" y1="148" x2="252" y2="124" stroke="#F4EFE6" stroke-width="3"/><rect x="342" y="108" width="194" height="84" fill="#0A0908" stroke="#2E2A25"/><path d="M352 152 Q382 118 412 152 T472 152 T528 152" fill="none" stroke="#E85D2A" stroke-width="2.5"/><g fill="#D4A853" opacity="0.7"><rect x="128" y="226" width="44" height="36"/><rect x="182" y="226" width="44" height="36"/><rect x="236" y="226" width="44" height="36" fill="#E85D2A"/><rect x="290" y="226" width="44" height="36"/></g>`,
+          coast: `<defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#272018"/><stop offset="56%" stop-color="#4B3220"/><stop offset="100%" stop-color="#11100E"/></linearGradient></defs><rect width="640" height="360" fill="url(#s3)"/><circle cx="432" cy="142" r="46" fill="#D4A853" opacity="0.82"/><path d="M0 226 Q140 184 280 218 T640 206 L640 360 L0 360 Z" fill="#181512"/><path d="M0 260 Q210 232 420 262 T640 250 L640 360 L0 360 Z" fill="#100E0C"/><line x1="360" y1="224" x2="508" y2="224" stroke="#E85D2A" stroke-width="2" opacity="0.7"/>`,
+          kiln: `<defs><radialGradient id="s4" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#E85D2A" stop-opacity="0.72"/><stop offset="55%" stop-color="#5C2A16" stop-opacity="0.35"/><stop offset="100%" stop-color="#110F0D"/></radialGradient></defs><rect width="640" height="360" fill="#12100E"/><rect width="640" height="360" fill="url(#s4)"/><path d="M210 310 C210 190 250 130 320 130 C390 130 430 190 430 310 Z" fill="#1D1814" stroke="#D4A853" stroke-opacity="0.4" stroke-width="2"/><ellipse cx="320" cy="132" rx="48" ry="12" fill="#2A221B" stroke="#D4A853" stroke-opacity="0.65"/><rect x="112" y="308" width="416" height="16" fill="#0B0A09"/>`,
+          optics: `<rect width="640" height="360" fill="#11100E"/><circle cx="320" cy="180" r="118" fill="#191714" stroke="#413B33" stroke-width="2"/><circle cx="320" cy="180" r="88" fill="#0D0C0B" stroke="#D4A853" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="320" cy="180" r="56" fill="#161412" stroke="#E85D2A" stroke-width="2"/><circle cx="320" cy="180" r="24" fill="#080707"/><circle cx="306" cy="166" r="7" fill="#F4EFE6" opacity="0.55"/><line x1="120" y1="180" x2="180" y2="180" stroke="#ACA395" stroke-opacity="0.4"/><line x1="460" y1="180" x2="520" y2="180" stroke="#ACA395" stroke-opacity="0.4"/>`,
+          archive: `<defs><linearGradient id="s6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1F1D18"/><stop offset="100%" stop-color="#0E0D0B"/></linearGradient></defs><rect width="640" height="360" fill="url(#s6)"/><g stroke="#3A342B" stroke-width="1.5" fill="#161411"><rect x="64" y="54" width="144" height="252"/><rect x="248" y="54" width="144" height="252"/><rect x="432" y="54" width="144" height="252"/></g><rect x="84" y="84" width="104" height="18" fill="#D4A853" opacity="0.7"/><rect x="268" y="84" width="104" height="18" fill="#E85D2A" opacity="0.85"/><rect x="452" y="84" width="104" height="18" fill="#ACA395" opacity="0.55"/><rect x="84" y="122" width="72" height="8" fill="#5C554B"/><rect x="268" y="122" width="88" height="8" fill="#5C554B"/><rect x="452" y="122" width="64" height="8" fill="#5C554B"/>`
+        };
+        return scenes[theme] || scenes.shinjuku;
+      }
+
+      const VIDEOS = [
+        {
+          id: "v1",
+          title: "Rain Over Shinjuku: Shooting Night Neon on Expired 500T",
+          creator: "Northlight Labs",
+          initials: "NL",
+          avatarBg: "#2A2018",
+          avatarFg: "#E85D2A",
+          subs: "18.4K subscribers",
+          category: "Film and animation",
+          duration: "18:42",
+          views: "42.8K views",
+          viewsNum: 42819,
+          age: "2 days ago",
+          date: "24 Dec 2026",
+          likes: 2418,
+          comments: 84,
+          visibility: "Public",
+          status: "ready",
+          theme: "shinjuku",
+          desc: "Shot across four rainy evenings in Shinjuku on 2019-expired Vision3 500T motion picture stock, rated at ISO 800 and scanned on a 4K pin-registered gate."
+        },
+        {
+          id: "v2",
+          title: "Tape Loops & Tape Saturation: Building a Warm Tape Echo",
+          creator: "Soraia Moving",
+          initials: "SM",
+          avatarBg: "#1F2520",
+          avatarFg: "#4EA875",
+          subs: "9.2K subscribers",
+          category: "Music",
+          duration: "14:09",
+          views: "19.1K views",
+          viewsNum: 19104,
+          age: "4 days ago",
+          date: "22 Dec 2026",
+          likes: 1304,
+          comments: 47,
+          visibility: "Public",
+          status: "ready",
+          theme: "synth",
+          desc: "Splicing quarter-inch magnetic tape into a continuous ambient loop and calibrating bias voltage for film-score percussion."
+        },
+        {
+          id: "v3",
+          title: "Skye at First Light: Sound-First Coastal Documentary",
+          creator: "Alder & Kiln",
+          initials: "AK",
+          avatarBg: "#262119",
+          avatarFg: "#D4A853",
+          subs: "11.6K subscribers",
+          category: "Travel and events",
+          duration: "22:15",
+          views: "31.4K views",
+          viewsNum: 31420,
+          age: "1 week ago",
+          date: "19 Dec 2026",
+          likes: 1988,
+          comments: 62,
+          visibility: "Public",
+          status: "ready",
+          theme: "coast",
+          desc: "Recording coastal wind, distant ferries, and slate tide-pools before touching the camera — why field audio dictates edit rhythm."
+        },
+        {
+          id: "v4",
+          title: "Wood-Fired Stoneware: 48 Hours Tending an Anagama Kiln",
+          creator: "Alder & Kiln",
+          initials: "AK",
+          avatarBg: "#262119",
+          avatarFg: "#D4A853",
+          subs: "11.6K subscribers",
+          category: "How-to and style",
+          duration: "11:54",
+          views: "14.6K views",
+          viewsNum: 14602,
+          age: "9 days ago",
+          date: "17 Dec 2026",
+          likes: 876,
+          comments: 29,
+          visibility: "Private",
+          status: "processing",
+          theme: "kiln",
+          desc: "Slow-burn portrait of a rural firing crew working overnight shifts in Cornwall, lit strictly by ember glow and oil lanterns."
+        },
+        {
+          id: "v5",
+          title: "Inside a 1968 Cooke Panchro: Re-Housing Vintage Cinema Glass",
+          creator: "Northlight Labs",
+          initials: "NL",
+          avatarBg: "#2A2018",
+          avatarFg: "#E85D2A",
+          subs: "18.4K subscribers",
+          category: "Science and technology",
+          duration: "16:33",
+          views: "27.9K views",
+          viewsNum: 27911,
+          age: "2 weeks ago",
+          date: "12 Dec 2026",
+          likes: 1642,
+          comments: 53,
+          visibility: "Public",
+          status: "ready",
+          theme: "optics",
+          desc: "A bench-level teardown of classic British cinema optics: iris blade geometry, amber coating shifts, and focus-throw calibration."
+        },
+        {
+          id: "v6",
+          title: "Why Print Film Emulation Fails Without Highlight Roll-Off",
+          creator: "Soraia Moving",
+          initials: "SM",
+          avatarBg: "#1F2520",
+          avatarFg: "#4EA875",
+          subs: "9.2K subscribers",
+          category: "Education",
+          duration: "09:47",
+          views: "51.2K views",
+          viewsNum: 51208,
+          age: "3 weeks ago",
+          date: "04 Dec 2026",
+          likes: 3290,
+          comments: 112,
+          visibility: "Private",
+          status: "errored",
+          theme: "archive",
+          desc: "A concise visual lesson comparing digital clipping curves against photochemical density curves in 35mm print stock."
+        }
+      ];
+
+      const PLAYLISTS = [
+        { title: "Late-Night 35mm Essays", count: 8, updated: "Updated 2 days ago", theme: "shinjuku" },
+        { title: "Field Audio & Sound Design", count: 5, updated: "Updated 1 week ago", theme: "synth" },
+        { title: "British Optics & Grading", count: 11, updated: "Updated 14 Dec", theme: "optics" }
+      ];
+
+      let activeCategory = "All";
+      let searchQuery = "";
+      let activeVideo = VIDEOS[0];
+      let isPlaying = true;
+      let progressPct = 38;
+
+      const body = document.body;
+      const toastEl = document.getElementById("toastEl");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2600);
+      }
+
+      // Render categories
+      const categoryStrip = document.getElementById("categoryStrip");
+      function renderCategories() {
+        categoryStrip.innerHTML = CATEGORIES.map((cat) => `
+          <button type="button" class="cat-tab" data-category="${cat}" aria-pressed="${cat === activeCategory}">${cat}</button>
+        `).join("");
+      }
+
+      // Render Home archive grid
+      const videoGrid = document.getElementById("videoGrid");
+      const feedHeading = document.getElementById("feedHeading");
+      const feedCountLabel = document.getElementById("feedCountLabel");
+
+      function renderFeed() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = VIDEOS.filter((v) => {
+          const catMatch = activeCategory === "All" || v.category === activeCategory;
+          const qMatch = !q || v.title.toLowerCase().includes(q) || v.creator.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
+          return catMatch && qMatch;
+        });
+
+        feedHeading.textContent = q
+          ? `Results for “${searchQuery}”`
+          : activeCategory === "All"
+            ? "Latest Screenings"
+            : activeCategory;
+        feedCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "reel" : "reels"} in archive`;
+
+        if (filtered.length === 0) {
+          videoGrid.innerHTML = `
+            <div style="grid-column:1/-1;padding:32px;background:var(--surface-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-xs);text-align:center;">
+              <p style="margin:0 0 12px;color:var(--text-secondary);">No screenings found in this category or search filter.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetFilterBtn">Reset Filters</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("resetFilterBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              activeCategory = "All";
+              searchQuery = "";
+              document.getElementById("desktopSearchInput").value = "";
+              document.getElementById("mobileSearchInput").value = "";
+              document.getElementById("desktopSearchClear").classList.remove("visible");
+              renderCategories();
+              renderFeed();
+            });
+          }
+          return;
+        }
+
+        videoGrid.innerHTML = filtered.map((v) => `
+          <article class="video-card">
+            <button type="button" class="thumb-frame" data-watch-id="${v.id}" aria-label="Watch ${v.title}">
+              <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(v.theme)}</svg>
+              <span class="preview-badge">Preview</span>
+              <span class="duration-stamp">${v.duration}</span>
+            </button>
+            <div class="video-meta-row">
+              <button type="button" class="creator-dot" style="width:32px;height:32px;background:${v.avatarBg};color:${v.avatarFg};margin-top:2px;" data-screen-link="channel" aria-label="View ${v.creator} channel">${v.initials}</button>
+              <div class="video-meta-body">
+                <button type="button" class="video-title-btn" data-watch-id="${v.id}">${v.title}</button>
+                <button type="button" class="video-channel-link" data-screen-link="channel">${v.creator}</button>
+                <div class="mono-meta">${v.views} · ${v.age}</div>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Render Watch screen
+      function loadWatchVideo(video) {
+        activeVideo = video;
+        document.getElementById("watchPlayerArt").innerHTML = makeSceneSVG(video.theme);
+        document.getElementById("watchTitle").textContent = video.title;
+        document.getElementById("watchCreator").textContent = video.creator;
+        document.getElementById("watchSubs").textContent = video.subs;
+        const avatar = document.getElementById("watchAvatar");
+        avatar.textContent = video.initials;
+        avatar.style.background = video.avatarBg;
+        avatar.style.color = video.avatarFg;
+        document.getElementById("likeCount").textContent = video.likes.toLocaleString("en-GB");
+        document.getElementById("likeBtn").setAttribute("aria-pressed", "false");
+        document.getElementById("dislikeBtn").setAttribute("aria-pressed", "false");
+        document.getElementById("watchStats").textContent = `${video.viewsNum.toLocaleString("en-GB")} views · ${video.date} · ${video.category}`;
+        document.getElementById("watchDescShort").textContent = video.desc;
+        document.getElementById("playerTimecode").textContent = `04:12 / ${video.duration}`;
+
+        const upNext = VIDEOS.filter((v) => v.id !== video.id);
+        document.getElementById("upNextList").innerHTML = upNext.map((v) => `
+          <button type="button" class="upnext-card" data-watch-id="${v.id}">
+            <div class="upnext-thumb">
+              <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(v.theme)}</svg>
+              <span class="duration-stamp" style="font-size:10px;padding:1px 5px;">${v.duration}</span>
+            </div>
+            <div style="min-width:0;">
+              <div class="upnext-title">${v.title}</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:2px;">${v.creator}</div>
+              <div class="mono-meta" style="font-size:11px;">${v.views}</div>
+            </div>
+          </button>
+        `).join("");
+      }
+
+      // Render Studio Ledger + Mobile List
+      function statusHTML(status) {
+        if (status === "ready") return `<span class="status-badge status-ready"><span class="status-dot"></span>Ready</span>`;
+        if (status === "processing") return `<span class="status-badge status-processing"><span class="status-dot"></span>Encoding</span>`;
+        return `<span class="status-badge status-error"><span class="status-dot"></span>Errored</span>`;
+      }
+
+      function renderStudio() {
+        document.getElementById("studioLedgerBody").innerHTML = VIDEOS.map((v) => `
+          <tr class="ledger-row" data-edit-video="${v.id}" tabindex="0">
+            <td>
+              <div class="ledger-video-cell">
+                <div class="ledger-thumb">
+                  <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(v.theme)}</svg>
+                  <span class="duration-stamp" style="font-size:10px;padding:1px 5px;">${v.duration}</span>
+                </div>
+                <div style="min-width:0;">
+                  <div style="font-weight:600;color:var(--text-primary);margin-bottom:2px;">${v.title}</div>
+                  <div style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:290px;">${v.desc}</div>
+                </div>
+              </div>
+            </td>
+            <td class="nowrap"><span class="mono-meta" style="color:var(--text-secondary);">${v.visibility}</span></td>
+            <td class="nowrap">${statusHTML(v.status)}</td>
+            <td class="nowrap"><span class="mono-meta">${v.date}</span></td>
+            <td class="num nowrap"><span class="mono-meta" style="color:var(--text-primary);">${v.viewsNum.toLocaleString("en-GB")}</span></td>
+            <td class="num nowrap"><span class="mono-meta">${v.comments}</span></td>
+            <td class="num nowrap"><span class="mono-meta">${v.likes.toLocaleString("en-GB")}</span></td>
+          </tr>
+        `).join("");
+
+        document.getElementById("studioMobileList").innerHTML = VIDEOS.map((v) => `
+          <button type="button" class="ledger-mobile-card" data-edit-video="${v.id}">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="ledger-thumb" style="width:108px;">
+                <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(v.theme)}</svg>
+                <span class="duration-stamp" style="font-size:10px;padding:1px 4px;">${v.duration}</span>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:600;font-size:14px;line-height:1.3;margin-bottom:6px;">${v.title}</div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  ${statusHTML(v.status)}
+                  <span class="mono-meta">${v.visibility}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border-subtle);padding-top:10px;" class="mono-meta">
+              <span>${v.date}</span>
+              <span>${v.viewsNum.toLocaleString("en-GB")} views · ${v.likes.toLocaleString("en-GB")} likes</span>
+            </div>
+          </button>
+        `).join("");
+
+        document.getElementById("studioThumbPreview").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG("shinjuku")}</svg>`;
+        document.getElementById("studioMonitorArt").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG("shinjuku")}</svg>`;
+      }
+
+      // Render Playlists
+      function renderPlaylists() {
+        document.getElementById("playlistGrid").innerHTML = PLAYLISTS.map((p) => `
+          <article class="playlist-card">
+            <div class="playlist-stack">
+              <div class="playlist-cover">
+                <svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(p.theme)}</svg>
+                <div class="playlist-count-ribbon">
+                  <span style="font-size:18px;font-weight:600;color:var(--text-primary);">${p.count}</span>
+                  <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-brass);">Reels</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:17px;font-weight:500;margin:0 0 3px;">${p.title}</h3>
+              <span class="mono-meta">${p.updated}</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Navigation helpers
+      function setScreen(screenName) {
+        setState("active");
+        document.querySelectorAll(".screen-panel").forEach((el) => el.classList.remove("active"));
+        const target = document.getElementById(`screen-${screenName}`);
+        if (target) target.classList.add("active");
+
+        body.dataset.mode = screenName === "studio" ? "studio" : "viewer";
+        document.getElementById("studioNavLabel").textContent = screenName === "studio" ? "Exit Studio" : "Studio";
+        document.getElementById("studioNavBtn").setAttribute("aria-label", screenName === "studio" ? "Exit Gate 35 Studio" : "Open Gate 35 Studio");
+
+        document.querySelectorAll(".rail-item[data-screen-link]").forEach((btn) => {
+          if (btn.dataset.screenLink === screenName) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        document.querySelectorAll("[data-proto-screen]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.protoScreen === screenName));
+        });
+
+        closeMobileRail();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function setState(stateName) {
+        body.dataset.state = stateName;
+        document.querySelectorAll("[data-set-state]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.setState === stateName));
+        });
+      }
+
+      function setStudioTab(tab) {
+        const isLedger = tab === "ledger";
+        document.getElementById("studioLedgerPane").style.display = isLedger ? "block" : "none";
+        document.getElementById("studioEditorPane").style.display = isLedger ? "none" : "block";
+        document.getElementById("tabLedger").setAttribute("aria-selected", String(isLedger));
+        document.getElementById("tabEditor").setAttribute("aria-selected", String(!isLedger));
+      }
+
+      // Rail toggle (desktop collapse vs mobile drawer)
+      const projectionRail = document.getElementById("projectionRail");
+      const railBackdrop = document.getElementById("railBackdrop");
+
+      function closeMobileRail() {
+        projectionRail.classList.remove("mobile-open");
+        railBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("railToggleBtn").addEventListener("click", () => {
+        if (window.innerWidth <= 960) {
+          const open = projectionRail.classList.toggle("mobile-open");
+          railBackdrop.classList.toggle("open", open);
+        } else {
+          body.classList.toggle("rail-collapsed");
+        }
+      });
+
+      railBackdrop.addEventListener("click", closeMobileRail);
+
+      // Mobile search toggle
+      document.getElementById("mobileSearchToggle").addEventListener("click", () => {
+        const bar = document.getElementById("mobileSearchBar");
+        const isOpen = bar.classList.toggle("open");
+        body.classList.toggle("mobile-search-open", isOpen);
+        if (isOpen) {
+          document.getElementById("mobileSearchInput").focus();
+        }
+      });
+
+      // Category scroll button
+      document.getElementById("catScrollNextBtn").addEventListener("click", () => {
+        categoryStrip.scrollBy({ left: 260, behavior: "smooth" });
+      });
+
+      // Search forms
+      function applySearch(val) {
+        searchQuery = val;
+        document.getElementById("desktopSearchInput").value = val;
+        document.getElementById("mobileSearchInput").value = val;
+        document.getElementById("desktopSearchClear").classList.toggle("visible", val.length > 0);
+        setScreen("home");
+        renderFeed();
+      }
+
+      document.getElementById("desktopSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        applySearch(document.getElementById("desktopSearchInput").value);
+      });
+
+      document.getElementById("desktopSearchInput").addEventListener("input", (e) => {
+        document.getElementById("desktopSearchClear").classList.toggle("visible", e.target.value.length > 0);
+      });
+
+      document.getElementById("desktopSearchClear").addEventListener("click", () => applySearch(""));
+
+      document.getElementById("mobileSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        applySearch(document.getElementById("mobileSearchInput").value);
+        document.getElementById("mobileSearchBar").classList.remove("open");
+        body.classList.remove("mobile-search-open");
+      });
+
+      // Studio top button
+      document.getElementById("studioNavBtn").addEventListener("click", () => {
+        if (body.dataset.mode === "studio") {
+          setScreen("home");
+        } else {
+          setScreen("studio");
+          setStudioTab("ledger");
+        }
+      });
+
+      // Studio tabs
+      document.getElementById("tabLedger").addEventListener("click", () => setStudioTab("ledger"));
+      document.getElementById("tabEditor").addEventListener("click", () => setStudioTab("editor"));
+
+      // Delegated clicks
+      document.addEventListener("click", (e) => {
+        const screenBtn = e.target.closest("[data-screen-link]");
+        if (screenBtn) {
+          e.preventDefault();
+          setScreen(screenBtn.dataset.screenLink);
+          return;
+        }
+
+        const protoScreen = e.target.closest("[data-proto-screen]");
+        if (protoScreen) {
+          setScreen(protoScreen.dataset.protoScreen);
+          return;
+        }
+
+        const stateBtn = e.target.closest("[data-set-state]");
+        if (stateBtn) {
+          setState(stateBtn.dataset.setState);
+          return;
+        }
+
+        const catBtn = e.target.closest("[data-category]");
+        if (catBtn) {
+          activeCategory = catBtn.dataset.category;
+          renderCategories();
+          renderFeed();
+          return;
+        }
+
+        const watchBtn = e.target.closest("[data-watch-id]");
+        if (watchBtn) {
+          const found = VIDEOS.find((v) => v.id === watchBtn.dataset.watchId);
+          if (found) {
+            loadWatchVideo(found);
+            setScreen("watch");
+          }
+          return;
+        }
+
+        const editRow = e.target.closest("[data-edit-video]");
+        if (editRow) {
+          const found = VIDEOS.find((v) => v.id === editRow.dataset.editVideo);
+          if (found) {
+            document.getElementById("studioTitleInput").value = found.title;
+            document.getElementById("studioDescInput").value = found.desc;
+            document.getElementById("studioThumbPreview").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(found.theme)}</svg>`;
+            document.getElementById("studioMonitorArt").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG(found.theme)}</svg>`;
+            setStudioTab("editor");
+          }
+          return;
+        }
+
+        const feedFilter = e.target.closest("[data-feed-filter]");
+        if (feedFilter) {
+          activeCategory = "All";
+          renderCategories();
+          setScreen("home");
+          feedHeading.textContent = "Trending Screenings";
+          showToast("Showing Trending reels");
+          return;
+        }
+
+        const replyBtn = e.target.closest("[data-toggle-replies]");
+        if (replyBtn) {
+          const panel = document.getElementById(replyBtn.dataset.toggleReplies);
+          if (panel) {
+            const isOpen = panel.classList.toggle("open");
+            replyBtn.textContent = isOpen ? "▾ 1 reply" : "▸ 1 reply";
+          }
+        }
+      });
+
+      document.getElementById("featuredWatchTrigger").addEventListener("click", () => {
+        loadWatchVideo(VIDEOS[0]);
+        setScreen("watch");
+      });
+
+      document.getElementById("featuredWatchTrigger").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          loadWatchVideo(VIDEOS[0]);
+          setScreen("watch");
+        }
+      });
+
+      // Watch interactions
+      document.getElementById("playPauseBtn").addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        document.getElementById("playPauseIcon").innerHTML = isPlaying
+          ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+          : `<path d="M6 4.5 19.5 12 6 19.5z"/>`;
+      });
+
+      document.getElementById("scrubberTrack").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        progressPct = Math.max(2, Math.min(98, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+        document.getElementById("scrubberFill").style.width = `${progressPct}%`;
+        e.currentTarget.setAttribute("aria-valuenow", String(progressPct));
+      });
+
+      document.getElementById("ccToggleBtn").addEventListener("click", (e) => {
+        const active = e.currentTarget.classList.toggle("cc-active");
+        e.currentTarget.setAttribute("aria-pressed", String(active));
+        showToast(active ? "English captions enabled" : "Captions hidden");
+      });
+
+      document.getElementById("subscribeBtn").addEventListener("click", (e) => {
+        const pressed = e.currentTarget.getAttribute("aria-pressed") === "true";
+        e.currentTarget.setAttribute("aria-pressed", String(!pressed));
+        e.currentTarget.textContent = pressed ? "Subscribe" : "Subscribed";
+        e.currentTarget.className = pressed ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+        showToast(pressed ? "Unsubscribed from channel" : "Subscribed to channel");
+      });
+
+      document.getElementById("likeBtn").addEventListener("click", (e) => {
+        const liked = e.currentTarget.getAttribute("aria-pressed") === "true";
+        e.currentTarget.setAttribute("aria-pressed", String(!liked));
+        document.getElementById("dislikeBtn").setAttribute("aria-pressed", "false");
+        document.getElementById("likeCount").textContent = (activeVideo.likes + (liked ? 0 : 1)).toLocaleString("en-GB");
+      });
+
+      document.getElementById("dislikeBtn").addEventListener("click", (e) => {
+        const disliked = e.currentTarget.getAttribute("aria-pressed") === "true";
+        e.currentTarget.setAttribute("aria-pressed", String(!disliked));
+        document.getElementById("likeBtn").setAttribute("aria-pressed", "false");
+        document.getElementById("likeCount").textContent = activeVideo.likes.toLocaleString("en-GB");
+      });
+
+      document.getElementById("toggleNotesBtn").addEventListener("click", () => {
+        const notes = document.getElementById("programmeNotes");
+        const expanded = notes.classList.toggle("expanded");
+        document.getElementById("toggleNotesBtn").textContent = expanded ? "Collapse notes ↑" : "Expand notes ↓";
+      });
+
+      document.getElementById("commentForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("commentInput");
+        const text = input.value.trim();
+        if (!text) return;
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        item.innerHTML = `
+          <span class="avatar-chip">RK</span>
+          <div class="comment-body">
+            <div class="comment-meta">
+              <span class="comment-author">You</span>
+              <span class="mono-meta">Just now</span>
+            </div>
+            <p class="comment-copy"></p>
+          </div>
+        `;
+        item.querySelector(".comment-copy").textContent = text;
+        document.getElementById("commentList").prepend(item);
+        input.value = "";
+        const count = document.getElementById("commentList").children.length;
+        document.getElementById("commentCountLabel").textContent = `${count} comments`;
+        showToast("Comment posted to screening discussion");
+      });
+
+      // Studio AI & Form helpers
+      document.getElementById("aiTitleBtn").addEventListener("click", () => {
+        document.getElementById("studioTitleInput").value = "Midnight 500T: Metering Wet Shinjuku Streets on 35mm Film";
+        showToast("AI generated a sharper title from the Mux transcript");
+      });
+
+      document.getElementById("aiDescBtn").addEventListener("click", () => {
+        document.getElementById("studioDescInput").value = "An on-location 35mm night study across Shinjuku. Covers exposure metering on rain-slicked tarmac, tungsten colour casts, and warm highlight preservation in grading.";
+        showToast("AI drafted programme notes from the transcript");
+      });
+
+      document.getElementById("aiThumbBtn").addEventListener("click", () => {
+        document.getElementById("studioThumbPreview").innerHTML = `<svg class="thumb-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${makeSceneSVG("coast")}</svg>`;
+        showToast("AI thumbnail job triggered via Upstash Workflow");
+      });
+
+      document.getElementById("uploadThumbBtn").addEventListener("click", () => showToast("UploadThing frame picker ready"));
+      document.getElementById("copyLinkBtn").addEventListener("click", () => showToast("Screening link copied"));
+      document.getElementById("studioEditForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showToast("Reel metadata saved");
+      });
+
+      document.getElementById("saveFeaturedBtn").addEventListener("click", () => showToast("Saved to Late-Night 35mm Essays"));
+      document.getElementById("watchSaveBtn").addEventListener("click", () => showToast("Added to playlist"));
+      document.getElementById("emptyUploadBtn").addEventListener("click", () => setScreen("studio"));
+      document.getElementById("channelSubBtn").addEventListener("click", (e) => {
+        const sub = e.currentTarget.textContent === "Subscribed";
+        e.currentTarget.textContent = sub ? "Subscribe" : "Subscribed";
+        e.currentTarget.className = sub ? "btn btn-primary" : "btn btn-secondary";
+      });
+
+      // Upload modal
+      const uploadModal = document.getElementById("uploadModal");
+      document.getElementById("openUploadModalBtn").addEventListener("click", () => uploadModal.classList.add("open"));
+      document.getElementById("closeUploadModalBtn").addEventListener("click", () => uploadModal.classList.remove("open"));
+      uploadModal.addEventListener("click", (e) => {
+        if (e.target === uploadModal) uploadModal.classList.remove("open");
+      });
+      document.getElementById("simulateUploadBtn").addEventListener("click", () => {
+        uploadModal.classList.remove("open");
+        showToast("Reel queued for Mux encoding");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          uploadModal.classList.remove("open");
+          closeMobileRail();
+        }
+      });
+
+      // Boot
+      renderCategories();
+      renderFeed();
+      loadWatchVideo(VIDEOS[0]);
+      renderStudio();
+      renderPlaylists();
+    })();
+  </script>
+</body>
+</html>
